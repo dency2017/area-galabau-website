@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://area-galabau-website.vercel.app/sitemap.xml
+Sitemap: https://area-galabau.de/sitemap.xml

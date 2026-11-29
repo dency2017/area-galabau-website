@@ -3,7 +3,10 @@
 One-page website for **AREA Galabau** (Garten- & Landschaftsbau, Ravensburg / Bodensee), owner **Armin Besirevic**.
 Replaces the old Carrd page https://galabau.carrd.co (use it as the content reference).
 
-- **Live hosting:** Vercel, auto-deploys from `main` of `dency2017/area-galabau-website`. Plain static site – no build step, Framework Preset "Other".
+- **Live hosting:** https://area-galabau.de (www → redirect; the old area-galabau-website.vercel.app still works). Vercel, auto-deploys from `main` of `dency2017/area-galabau-website`.
+- **Domain + mailbox:** IONOS (Armin's own customer account, bought 2026-11-29: area-galabau.de + Mail Basic 1).
+  DNS at IONOS: `A @ 216.198.79.1`, `CNAME www c7519ab3ef44ac1f.vercel-dns-017.com` (Vercel's values for this project);
+  the MX/SPF/DKIM/DMARC/autodiscover records are IONOS mail – never touch them, never move the nameservers to Vercel. Plain static site – no build step, Framework Preset "Other".
 - **Language of the site:** German. Talk to the owner in English unless he writes otherwise.
 - **Before pushing:** test at phone size (390×844) *and* desktop (1440×900). The owner prioritises mobile.
 
@@ -185,8 +188,7 @@ when a page loads. Keep it true:
 - Google review authors are shown with **initials, not profile photos** (photos would load from Google).
 - Adding analytics, maps, YouTube etc. → update datenschutz.html first.
 - Link previews + LocalBusiness JSON-LD are in `<head>` of index.html with the absolute URL
-  `https://area-galabau-website.vercel.app` – replace it when the custom domain is live, and add the
-  full address. No review stars in the JSON-LD (Google doesn't allow self-serving review markup).
+  `https://area-galabau.de` – add the full address once Armin confirms it. No review stars in the JSON-LD (Google doesn't allow self-serving review markup).
 - impressum.html / datenschutz.html are `noindex` until the yellow gaps are filled. Have them checked
   (lawyer or a generator such as e-recht24 / IT-Recht Kanzlei) before go-live.
 
@@ -195,5 +197,6 @@ when a page loads. Keep it true:
 - **Impressum / Datenschutz**: pages exist; fill the yellow gaps (address, Rechtsform, USt-IdNr., Kammer/Meister) and remove `noindex`.
 - Confirm the Carrd-sourced facts listed above.
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
-- When the owner has a custom domain: add it in Vercel and replace `https://area-galabau-website.vercel.app` in index.html (canonical, OG, JSON-LD), robots.txt and sitemap.xml.
+- Google Search Console for area-galabau.de (Domain property, TXT record at IONOS) with the business Google account; submit sitemap.xml.
+- Google Business Profile: website → https://area-galabau.de; add the info@ Google account as second owner (Armin must invite).
 - Optional: connect the form to a form service if the owner wants inquiries without mailto/WhatsApp.
