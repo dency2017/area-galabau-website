@@ -8,9 +8,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#4f5057">
 <meta name="description" content="Meisterbetrieb für Garten- und Landschaftsbau in Ravensburg, Friedrichshafen, Weingarten und am Bodensee. Pflaster, Terrassen, Zäune, Rollrasen. Kostenlose Besichtigung, Festpreis-Garantie.">
-<link rel="stylesheet" href="css/reviews.css?v=2611b">
-<link rel="stylesheet" href="css/layers.css?v=2611b">
-<link rel="stylesheet" href="css/story.css?v=2611b">
+<link rel="stylesheet" href="css/reviews.css?v=2911a">
+<link rel="stylesheet" href="css/layers.css?v=2911a">
+<link rel="stylesheet" href="css/story.css?v=2911a">
 <!-- Link previews (WhatsApp, Facebook …) + business data for Google. TODO: add the full address (house number + postcode) once Armin confirms it. -->
 <link rel="canonical" href="https://area-galabau.de/">
 <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
   "name": "Armin Besirevic"
  },
  "telephone": "+49 176 20785893",
- "email": "area.galabau@gmail.com",
+ "email": "info@area-galabau.de",
  "address": {
   "@type": "PostalAddress",
   "streetAddress": "Königin-Katharina-Straße",
@@ -162,7 +162,7 @@
 }
 </script>
 <link rel="preload" href="fonts/inter-tight-var.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=2611b">
+<link rel="stylesheet" href="css/fonts.css?v=2911a">
 <style>
 :root{
   --paper:#F1EEE6; --paper-2:#FAF8F3; --ink:#1F211C; --ink-2:#55584F; --line:#D9D4C7;
@@ -740,7 +740,7 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
           <div class="open" id="open"><i></i><span>…</span></div>
           <div class="info" style="margin-top:22px">
             <a href="tel:+4917620785893"><span class="k">Telefon</span><span class="v">0176 20785893</span></a>
-            <a href="mailto:area.galabau@gmail.com"><span class="k">E-Mail</span><span class="v">area.galabau@gmail.com</span></a>
+            <a href="mailto:info@area-galabau.de"><span class="k">E-Mail</span><span class="v">info@area-galabau.de</span></a>
             <div class="row"><span class="k">Adresse</span><span class="v">Königin-Katharina-Straße<br>Ravensburg</span></div>
             <div class="row"><span class="k">Ansprechpartner</span><span class="v">Armin Besirevic</span></div>
           </div>
@@ -817,7 +817,7 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
             <div class="who"><b>AREA</b><span>Galabau</span><span>Armin Besirevic</span></div>
             <ul>
               <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Königin-Katharina-Straße, Ravensburg</li>
-              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg><a href="mailto:area.galabau@gmail.com">area.galabau@gmail.com</a></li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg><a href="mailto:info@area-galabau.de">info@area-galabau.de</a></li>
               <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg><a href="tel:+4917620785893">0176 20785893</a></li>
             </ul>
           </div>
@@ -1072,15 +1072,15 @@ form.addEventListener('submit',e=>{e.preventDefault();
   if(si===0&&!$$('#svcOpts input:checked').length){err.textContent='Bitte wählen Sie mindestens eine Leistung.';return}
   if(si===2){if(!$('#name').value.trim()||!$('#reach').value.trim()){err.textContent='Bitte Name und Telefon oder E-Mail angeben.';return}
     const txt=`Anfrage über die Website\n\nLeistungen: ${$$('#svcOpts input:checked').map(i=>i.value).join(', ')}\nFläche: ca. ${$('#areaOut').textContent}\nOrt: ${$('#ort').value}\nZeitraum: ${$('#when').value}\n${$('#desc').value.trim()?'Beschreibung: '+$('#desc').value.trim()+'\n':''}\nName: ${$('#name').value.trim()}\nKontakt: ${$('#reach').value.trim()}\nRückruf: ${$('#cb').value}`;
-    $('#sum').textContent=txt;$('#wa').href='https://wa.me/4917620785893?text='+encodeURIComponent(txt);$('#mail').href='mailto:area.galabau@gmail.com?subject='+encodeURIComponent('Anfrage über die Website – '+$('#name').value.trim())+'&body='+encodeURIComponent(txt);
+    $('#sum').textContent=txt;$('#wa').href='https://wa.me/4917620785893?text='+encodeURIComponent(txt);$('#mail').href='mailto:info@area-galabau.de?subject='+encodeURIComponent('Anfrage über die Website – '+$('#name').value.trim())+'&body='+encodeURIComponent(txt);
     $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Kopiert ✓'}catch{$('#copy').textContent='Bitte manuell kopieren'}};
     /* For the live site: send `txt` to a form service (e.g. Formspree) or e-mail here. */
   }
   show(si+1);form.scrollIntoView({behavior:'smooth',block:'nearest'})});
 </script>
-<script src="js/layers.js?v=2611b" defer></script>
-<script src="js/story.js?v=2611b" defer></script>
+<script src="js/layers.js?v=2911a" defer></script>
+<script src="js/story.js?v=2911a" defer></script>
 <script>/* owner review mode: ?pruefen (also ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin) → js/review.js */if(/[?&](pr(ue|ü|u)f(en|ung)|armin)(=|&|$)/.test(decodeURIComponent(location.search).toLowerCase())){const s=document.createElement('script');s.src='js/review.js?v=6';document.head.appendChild(s)}</script>
-<script src="js/reviews.js?v=2611b" defer></script>
+<script src="js/reviews.js?v=2911a" defer></script>
 </body>
 </html>

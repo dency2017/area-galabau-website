@@ -60,7 +60,8 @@ docs/                    PR screenshots (not deployed)
 
 - AREA Galabau · Armin Besirevic
 - Königin-Katharina-Straße, Ravensburg (house number + postcode **still missing** – ask owner)
-- area.galabau@gmail.com
+- **info@area-galabau.de** (IONOS Mail Basic, since 2026-11-29; IMAP imap.ionos.de:993 SSL, SMTP smtp.ionos.de:587 TLS). The old
+  area.galabau@gmail.com is no longer shown on the site.
 - 0176 20785893 → `tel:+4917620785893`, WhatsApp `https://wa.me/4917620785893`
 - Opening hours, "Meisterbetrieb seit 2012", "300+ Projekte", "Festpreis-Garantie", "24 h", "kostenlose Besichtigung" come from the Carrd page – **not yet confirmed** by the owner.
   Safe wording for each is in the doc "AREA Galabau – text drafts for Armin" (https://claude.ai/artifact/XgzaGcunMtg2BNwFQdDx5b), plus the Über uns drafts and his open questions.
@@ -178,7 +179,7 @@ CSP allows only the site itself (`'unsafe-inline'` is needed for the inline scri
 from another domain (maps, analytics, video, a form service) must be added to the CSP **and** the
 Datenschutz, or it will silently be blocked. On preview links the Vercel toolbar is blocked by the CSP – harmless.
 Cache: img/fonts 7 days (+ stale-while-revalidate), css/js 1 hour – so index.html links them with `?v=…`:
-**change the `?v=` value (all of them, e.g. `?v=2611b` → `?v=2611c`) whenever you edit a css/js file.** File names aren't hashed, so after
+**change the `?v=` value (all of them, e.g. `?v=2911a` → `?v=2911b`) whenever you edit a css/js file.** File names aren't hashed, so after
 replacing a photo, give it a new name if visitors must see it immediately.
 
 ## Privacy / legal (DSGVO)

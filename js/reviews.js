@@ -38,7 +38,7 @@
         <label class="fl" for="rvText">Ihre Bewertung</label>
         <textarea class="inp" id="rvText" maxlength="1500" placeholder="Wie lief die Zusammenarbeit? Was hat Ihnen gefallen?"></textarea>
         <div class="rv-hp" aria-hidden="true"><label>Website <input id="rvWebsite" tabindex="-1" autocomplete="off"></label></div>
-        <label class="rv-consent"><input type="checkbox" id="rvConsent"><span>Ich bin einverstanden, dass meine Bewertung mit dem angegebenen Namen (und Ort) auf dieser Website veröffentlicht wird. Ich kann sie jederzeit per E-Mail an area.galabau@gmail.com löschen lassen. Mehr in der <a href="datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label>
+        <label class="rv-consent"><input type="checkbox" id="rvConsent"><span>Ich bin einverstanden, dass meine Bewertung mit dem angegebenen Namen (und Ort) auf dieser Website veröffentlicht wird. Ich kann sie jederzeit per E-Mail an info@area-galabau.de löschen lassen. Mehr in der <a href="datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label>
         <div class="rv-msg" id="rvMsg" role="alert"></div>
         <div class="rv-row">
           <button class="btn" type="submit" id="rvSend">Bewertung senden <span class="arr">→</span></button>
@@ -152,7 +152,7 @@
       form.dataset.text = `${'★'.repeat(rating)} ${body.text}`.trim();
       form.dataset.plain = body.text;
     } catch (x) {
-      msg.textContent = 'Das hat leider nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie uns an area.galabau@gmail.com.';
+      msg.textContent = 'Das hat leider nicht geklappt. Bitte versuchen Sie es später erneut oder schreiben Sie uns an info@area-galabau.de.';
       msg.classList.add('err');
     } finally { btn.disabled = false; btn.style.opacity = ''; }
   });
