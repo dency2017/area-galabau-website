@@ -43,12 +43,12 @@ docs/                    PR screenshots (not deployed)
 
 ## Brand rules (from the owner)
 
-- **Colours:** `#a6ca4f` (green) for buttons, highlights, active states. `#4f5057` (grey) for navbar, dark sections, footer.
+- **Colours:** `#ffbb3d` (amber – owner's choice 2026-11-29, replaced the earlier green `#a6ca4f`; the CSS variable is still called `--green`) for buttons, highlights, active states. `#4f5057` (grey) for navbar, dark sections, footer.
   Background paper `#F1EEE6` / `#FAF8F3`, ink `#1F211C`.
-- **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid green background box** – never an underline.
+- **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid amber background box** – never an underline.
   The owner explicitly asked: no underlines anywhere.
-- **Text on green is `--on-green` = `#45464c`** (5.0:1 – a hair darker than the brand grey so small text passes WCAG AA).
-  White on green is 1.88:1 – never use it. Text on `#4f5057` is white; small green text on grey uses `--green-on-dark` `#b5d566`.
+- **Text on amber is `--on-green` = `#45464c`** (5.6:1). White on amber is 1.7:1 – never use it. Amber as text on the light paper
+  is only 1.5:1 – use it for icons/stars only, never for words. Text on `#4f5057` is white; amber on grey is 4.75:1 (`--green-on-dark`).
   Light text on the dark sections: ≥ .82 opacity; footer text `#cbccd0`.
 - **Logo:** inline SVG (traced from the owner's PDF), white on the grey navbar and footer. Don't redraw it.
 - **Favicon:** only the A square of the logo.
@@ -90,7 +90,7 @@ docs/                    PR screenshots (not deployed)
 
 ## Review link for the owner (`/?pruefen`, `js/review.js`, `api/feedback.js`)
 
-Send Armin `https://<site>/?pruefen` (also accepted: ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin). Starts at DOMContentLoaded; the welcome shows on every visit ("Willkommen zurück" with progress once he has answered something); "?" in the panel shows the full guide. Every text that needs his OK is highlighted yellow (green once decided).
+Send Armin `https://<site>/?pruefen` (also accepted: ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin). Starts at DOMContentLoaded; the welcome shows on every visit ("Willkommen zurück" with progress once he has answered something); "?" in the panel shows the full guide. Every text that needs his OK is highlighted **blue** (green once decided; it was yellow until the brand colour became amber).
 Tapping one opens a panel: keep / safe wording / draft A·B / "Selbst ändern" (textarea, live preview on the page),
 plus the open questions (Impressum data, towns, layer thicknesses …). "Antworten senden" → `api/feedback.js`
 stores `feedback/<id>.json` in the Blob store; they appear on `/admin.html` ("Antworten aus dem Prüflink",

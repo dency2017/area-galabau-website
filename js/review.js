@@ -168,9 +168,9 @@
   function css() {
     const st = document.createElement('style');
     st.textContent = `
-.rvx{background:#fde9a8;box-shadow:0 0 0 3px #fde9a8;border-radius:3px;color:#1F211C!important;text-shadow:none!important;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rvx{background:#d3e4ff;box-shadow:0 0 0 3px #d3e4ff;border-radius:3px;color:#1F211C!important;text-shadow:none!important;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .rvx.done{background:#dfeec0;box-shadow:0 0 0 3px #dfeec0}
-.rvx.act{box-shadow:0 0 0 3px #fde9a8,0 0 0 5px #c79a1e}
+.rvx.act{box-shadow:0 0 0 3px #d3e4ff,0 0 0 5px #3d6fd6}
 .rvx.done.act{box-shadow:0 0 0 3px #dfeec0,0 0 0 5px #7d9a35}
 .rvx-empty{display:inline-block;min-width:1.2em;min-height:1em}
 .rvx-empty::after{content:"(gestrichen)";font-size:.75em;opacity:.6}
@@ -187,27 +187,27 @@
 .rvw-body h4{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#55584F;margin:18px 0 8px}
 .rvw-body p.q{color:#55584F;margin-bottom:12px}
 .rvw-it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-radius:12px;padding:11px 12px;margin-bottom:6px;font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px #E4DFD3;color:inherit}
-.rvw-it i{flex:none;width:20px;height:20px;border-radius:50%;background:#fde9a8;box-shadow:inset 0 0 0 1px #e2c766}
-.rvw-it.done i{background:#a6ca4f;box-shadow:none}
+.rvw-it i{flex:none;width:20px;height:20px;border-radius:50%;background:#d3e4ff;box-shadow:inset 0 0 0 1px #8fb2ee}
+.rvw-it.done i{background:#9fcf5a;box-shadow:none}
 .rvw-it.done i::after{content:"✓";display:block;text-align:center;font-style:normal;font-size:13px;line-height:20px;color:#45464c;font-weight:700}
 .rvw-it span{flex:1}
 .rvw-it em{font-style:normal;font-size:12.5px;color:#55584F}
 .rvw-ch{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:6px;cursor:pointer;box-shadow:inset 0 0 0 1px #E4DFD3}
 .rvw-ch input{margin-top:3px;accent-color:#7d9a35;width:18px;height:18px;flex:none}
-.rvw-ch.on{box-shadow:inset 0 0 0 2px #a6ca4f}
+.rvw-ch.on{box-shadow:inset 0 0 0 2px #ffbb3d}
 .rvw-ch small{display:block;color:#55584F;font-size:13px;margin-top:2px}
 .rvw-body textarea,.rvw-body input[type=text]{width:100%;font:inherit;border:0;border-radius:10px;padding:10px 12px;background:#fff;box-shadow:inset 0 0 0 1px #D9D4C7;margin:4px 0 10px;color:inherit}
 .rvw-body textarea{min-height:76px;resize:vertical}
 .rvw-body label.l{display:block;font-size:13.5px;color:#55584F;margin-top:6px}
 .rvw-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.rvw-btn{border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:#a6ca4f;color:#45464c}
+.rvw-btn{border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:#ffbb3d;color:#45464c}
 .rvw-btn.g{background:#EDE9DF;color:#1F211C;font-weight:500}
 .rvw-msg{font-size:14px;margin-top:10px;color:#55584F}
 #rvwIntro{position:fixed;inset:0;z-index:210;background:rgba(31,33,28,.55);display:grid;place-items:center;padding:20px}
 #rvwIntro>div{background:#FAF8F3;border-radius:22px;padding:24px;max-width:440px;font:16px/1.5 "Inter Tight",system-ui,sans-serif;color:#1F211C}
 #rvwIntro h2{font-weight:300;font-size:30px;letter-spacing:-.03em;margin-bottom:10px}
 #rvwIntro p{margin-bottom:10px}
-#rvwIntro mark{background:#fde9a8;padding:0 4px;border-radius:3px}
+#rvwIntro mark{background:#d3e4ff;padding:0 4px;border-radius:3px}
 #rvw.left{right:auto;left:16px}
 @media (max-width:600px){#rvw.left{left:0}#rvw{right:0;left:0;bottom:0;width:100%;border-radius:18px 18px 0 0;max-height:62vh;padding-bottom:env(safe-area-inset-bottom)}}
 `;
@@ -241,7 +241,7 @@
     openId = null;
     mark();
     const body = $('#rvwBody');
-    body.innerHTML = `<h3>Bitte prüfen</h3><p class="q">Gelb markiert = braucht dein OK. Antippen auf der Seite oder hier in der Liste.</p>
+    body.innerHTML = `<h3>Bitte prüfen</h3><p class="q">Blau markiert = braucht dein OK. Antippen auf der Seite oder hier in der Liste.</p>
       ${ITEMS.map((it) => `<button class="rvw-it ${S.items[it.id] ? 'done' : ''}" data-id="${it.id}"><i></i><span>${esc(it.title)}${S.items[it.id] ? `<br><em>${esc(label(it))}</em>` : ''}</span>›</button>`).join('')}
       <h4>Fragen</h4>
       ${QUESTIONS.map(([k, l, ph]) => `<label class="l" for="rvq-${k}">${esc(l)}</label>${k === 'sonst' || k === 'orte' || k === 'einblick' ? `<textarea id="rvq-${k}" data-q="${k}" placeholder="${esc(ph)}">${esc(S.q[k] || '')}</textarea>` : `<input type="text" id="rvq-${k}" data-q="${k}" placeholder="${esc(ph)}" value="${esc(S.q[k] || '')}">`}`).join('')}
@@ -389,8 +389,8 @@
       <p>Weiter geht's in der Liste unten. Wenn du fertig bist: <b>„Antworten senden“</b>.${S.sent ? ` (Zuletzt gesendet: ${new Date(S.sent).toLocaleString('de-DE')}.)` : ''}</p>
       <div class="rvw-row"><button class="rvw-btn" id="rvwGo">Weitermachen</button><button class="rvw-btn g" id="rvwHow">Anleitung</button></div></div>`
       : `<div role="dialog" aria-modal="true" aria-labelledby="rvwIh"><h2 id="rvwIh">Hallo Armin!</h2>
-      <p>Das ist die neue Website im <b>Prüfmodus</b>. Alles, was <mark>gelb markiert</mark> ist, braucht dein OK – vor allem Aussagen wie „Meisterbetrieb“ oder „Festpreis-Garantie“, die rechtlich stimmen müssen.</p>
-      <p>Tipp auf eine gelbe Stelle und wähle: <b>stimmt so</b>, die <b>sichere Formulierung</b> oder <b>selbst ändern</b>. Die Seite zeigt sofort, wie es aussieht. Erledigte Stellen werden grün.</p>
+      <p>Das ist die neue Website im <b>Prüfmodus</b>. Alles, was <mark>blau markiert</mark> ist, braucht dein OK – vor allem Aussagen wie „Meisterbetrieb“ oder „Festpreis-Garantie“, die rechtlich stimmen müssen.</p>
+      <p>Tipp auf eine blaue Stelle und wähle: <b>stimmt so</b>, die <b>sichere Formulierung</b> oder <b>selbst ändern</b>. Die Seite zeigt sofort, wie es aussieht. Erledigte Stellen werden grün.</p>
       <p>In der Liste unten fehlen außerdem ein paar Angaben fürs Impressum. Am Ende: <b>„Antworten senden“</b>.</p>
       <div class="rvw-row"><button class="rvw-btn" id="rvwGo">Los geht's</button></div></div>`;
     document.body.appendChild(d);
