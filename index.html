@@ -380,6 +380,9 @@ details .ans{color:var(--ink-2);padding:0 50px 22px 0;animation:fade .5s var(--e
 .prog i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
 .prog i::after{content:"";position:absolute;inset:0;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .prog i.on::after{transform:none}
+.actions[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fnote{color:var(--ink-2);font-size:13px;margin-top:14px}
 .fstep{display:none}
 .fstep.act{display:block;animation:fade .5s var(--ease)}
 .fstep h3{font-weight:400;font-size:26px;letter-spacing:-.025em;margin-bottom:6px}
@@ -783,20 +786,24 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
             <input class="inp" id="reach" autocomplete="tel" placeholder="+49 … oder name@mail.de">
             <label class="fl" for="cb">Beste Zeit für einen Rückruf</label>
             <select class="inp" id="cb"><option>Egal</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option></select>
+            <div class="hp" aria-hidden="true"><label for="fWebsite">Website</label><input id="fWebsite" tabindex="-1" autocomplete="off"></div>
+            <p class="fnote">Mit „Anfrage senden“ wird Ihre Anfrage per E-Mail an uns übermittelt und nicht auf der Website gespeichert. <a href="datenschutz.html#kontakt">Datenschutz</a></p>
           </div>
 
           <div class="fstep done" data-s="3">
             <div class="big"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#23241f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h3>Ihre Anfrage ist vorbereitet.</h3>
-            <p style="color:var(--ink-2);font-size:15px">Senden Sie sie per E-Mail oder WhatsApp – oder rufen Sie uns direkt an.</p>
+            <h3 id="doneH">Danke – Ihre Anfrage ist angekommen.</h3>
+            <p id="doneP" style="color:var(--ink-2);font-size:15px">Wir melden uns so schnell wie möglich bei Ihnen. Ihre Angaben im Überblick:</p>
             <div class="sum" id="sum"></div>
-            <div class="actions">
+            <div class="actions" id="sentActions">
+              <a class="btn ghost" href="tel:+4917620785893">Lieber gleich anrufen</a>
+            </div>
+            <div class="actions" id="fallbackActions" hidden>
               <a class="btn" id="mail" href="#">Per E-Mail senden <span class="arr">→</span></a>
               <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
               <button type="button" class="btn ghost" id="copy">Text kopieren</button>
               <a class="btn ghost" href="tel:+4917620785893">Anrufen</a>
             </div>
-            <p style="color:var(--ink-2);font-size:13px;margin-top:14px">Ihre Angaben werden auf dieser Website nicht gespeichert – sie erreichen uns erst, wenn Sie sie selbst per E-Mail oder WhatsApp senden. <a href="datenschutz.html#kontakt">Datenschutz</a></p>
           </div>
 
           <div class="err" id="err" role="alert"></div>
@@ -1066,15 +1073,26 @@ $('#area').addEventListener('input',e=>$('#areaOut').textContent=(e.target.value
 function show(i){si=i;steps.forEach((s,k)=>s.classList.toggle('act',k===i));
   $$('.prog i').forEach((p,k)=>p.classList.toggle('on',k<=Math.min(i,2)));
   $('#prev').style.visibility=i>0&&i<3?'visible':'hidden';$('#fnav').style.display=i===3?'none':'flex';
-  $('#next').innerHTML=i===2?'Anfrage vorbereiten <span class="arr">→</span>':'Weiter <span class="arr">→</span>';err.textContent=''}
+  $('#next').innerHTML=i===2?'Anfrage senden <span class="arr">→</span>':'Weiter <span class="arr">→</span>';err.textContent=''}
 $('#prev').onclick=()=>show(si-1);
-form.addEventListener('submit',e=>{e.preventDefault();
+const fT0=Date.now();let sending=false;
+form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   if(si===0&&!$$('#svcOpts input:checked').length){err.textContent='Bitte wählen Sie mindestens eine Leistung.';return}
   if(si===2){if(!$('#name').value.trim()||!$('#reach').value.trim()){err.textContent='Bitte Name und Telefon oder E-Mail angeben.';return}
     const txt=`Anfrage über die Website\n\nLeistungen: ${$$('#svcOpts input:checked').map(i=>i.value).join(', ')}\nFläche: ca. ${$('#areaOut').textContent}\nOrt: ${$('#ort').value}\nZeitraum: ${$('#when').value}\n${$('#desc').value.trim()?'Beschreibung: '+$('#desc').value.trim()+'\n':''}\nName: ${$('#name').value.trim()}\nKontakt: ${$('#reach').value.trim()}\nRückruf: ${$('#cb').value}`;
     $('#sum').textContent=txt;$('#wa').href='https://wa.me/4917620785893?text='+encodeURIComponent(txt);$('#mail').href='mailto:info@area-galabau.de?subject='+encodeURIComponent('Anfrage über die Website – '+$('#name').value.trim())+'&body='+encodeURIComponent(txt);
     $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Kopiert ✓'}catch{$('#copy').textContent='Bitte manuell kopieren'}};
-    /* For the live site: send `txt` to a form service (e.g. Formspree) or e-mail here. */
+    /* send it via /api/inquiry (e-mail to info@ through IONOS); if that fails, fall back to mailto / WhatsApp */
+    sending=true;const nb=$('#next'),nbH=nb.innerHTML;nb.disabled=true;nb.textContent='Wird gesendet …';
+    let sent=false;
+    try{const r=await fetch('/api/inquiry',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+      services:$$('#svcOpts input:checked').map(i=>i.value),area:$('#areaOut').textContent,ort:$('#ort').value,when:$('#when').value,
+      desc:$('#desc').value,name:$('#name').value,reach:$('#reach').value,cb:$('#cb').value,website:$('#fWebsite').value,openedMs:Date.now()-fT0})});
+      sent=r.ok}catch{}
+    sending=false;nb.disabled=false;nb.innerHTML=nbH;
+    $('#sentActions').hidden=!sent;$('#fallbackActions').hidden=sent;
+    $('#doneH').textContent=sent?'Danke – Ihre Anfrage ist angekommen.':'Ihre Anfrage ist vorbereitet.';
+    $('#doneP').textContent=sent?'Wir melden uns so schnell wie möglich bei Ihnen. Ihre Angaben im Überblick:':'Das automatische Senden hat gerade nicht geklappt. Bitte schicken Sie die Anfrage per E-Mail oder WhatsApp – oder rufen Sie uns an.';
   }
   show(si+1);form.scrollIntoView({behavior:'smooth',block:'nearest'})});
 </script>

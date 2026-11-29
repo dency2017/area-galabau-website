@@ -2,8 +2,9 @@
   "name": "area-galabau-website",
   "private": true,
   "type": "module",
-  "description": "Static site + three small Vercel functions in /api for reviews (no build step).",
+  "description": "Static site + small Vercel functions in /api (reviews, inquiry form). No build step.",
   "dependencies": {
-    "@vercel/blob": "latest"
+    "@vercel/blob": "latest",
+    "nodemailer": "^7.0.0"
   }
 }

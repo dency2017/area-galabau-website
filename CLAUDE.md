@@ -76,7 +76,12 @@ docs/                    PR screenshots (not deployed)
   Filter tabs by category. Cards fade sketch→photo when they come into view.
 - **Lightbox** (`#lb`): full-screen, native swipe between photos (scroll-snap track), counter, Esc/arrows.
   State class is `is-open` – don't rename it to `open`, which collides with the opening-hours badge `.open`.
-- **Inquiry form:** 3 steps, then builds a summary and offers **E-Mail** (mailto), **WhatsApp** and **Anrufen**. No backend.
+- **Inquiry form:** 3 steps; "Anfrage senden" POSTs to **`api/inquiry.js`**, which e-mails it to info@area-galabau.de via
+  IONOS SMTP (nodemailer; Reply-To = the customer if they gave an e-mail). Needs env var **`SMTP_PASS`** (mailbox
+  password, owner sets it in Vercel; optional SMTP_USER/SMTP_HOST/SMTP_PORT/INQUIRY_TO). Without it, or if sending fails,
+  the last step falls back to the old buttons (mailto / WhatsApp / copy / call). Spam traps: hidden `#fWebsite`,
+  < 3 s after page load, foreign Origin, ≤ 5 per IP per 10 min (per instance). Nothing stored; no auto-reply to the
+  visitor (would make the form an open mail relay). Tested with a fake nodemailer (see git history).
 - **Opening-hours badge:** live "Jetzt geöffnet / Geschlossen" using Europe/Berlin time (`HRS` array).
 - **Mobile bar:** sticky Anrufen / Anfrage buttons on phones.
 - Accessibility: the closed phone menu is `visibility:hidden` (not tabbable), Esc closes it; the header shows when
@@ -158,7 +163,7 @@ Above the FAQ. Two sources, merged in one swipeable rail:
 - **§ 5b Abs. 3 UWG**: the "Hinweis zur Echtheit" under the rail must describe what Armin actually does
   (manual check against real jobs, no filtering of critical reviews). Keep it true; have it checked
   with the Impressum/Datenschutz. The Datenschutzerklärung must mention the review form + Google data.
-- `package.json` only exists for `@vercel/blob` (functions). Still no build step.
+- `package.json` only lists `@vercel/blob` and `nodemailer` (for the functions). Still no build step.
 
 ## Adding a project photo
 
@@ -200,4 +205,5 @@ when a page loads. Keep it true:
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
 - Google Search Console for area-galabau.de (Domain property, TXT record at IONOS) with the business Google account; submit sitemap.xml.
 - Google Business Profile: website → https://area-galabau.de; add the info@ Google account as second owner (Armin must invite).
-- Optional: connect the form to a form service if the owner wants inquiries without mailto/WhatsApp.
+- Owner: set `SMTP_PASS` in Vercel (Production) and redeploy, then send a test inquiry.
+- Owner: sign the IONOS AV contract (Datenschutz has a yellow note until then).
