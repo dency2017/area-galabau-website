@@ -3,7 +3,7 @@
 One-page website for **AREA Galabau** (Garten- & Landschaftsbau, Ravensburg / Bodensee), owner **Armin Besirevic**.
 Replaces the old Carrd page https://galabau.carrd.co (use it as the content reference).
 
-- **Live hosting:** https://area-galabau.de (www → redirect; the old area-galabau-website.vercel.app still works). Vercel, auto-deploys from `main` of `dency2017/area-galabau-website`.
+- **Live hosting:** https://area-galabau.de (www → redirect; the old production *.vercel.app addresses 308-redirect to it via `vercel.json` – preview branch URLs don't). Vercel, auto-deploys from `main` of `dency2017/area-galabau-website`.
 - **Domain + mailbox:** IONOS (Armin's own customer account, bought 2026-11-29: area-galabau.de + Mail Basic 1).
   DNS at IONOS: `A @ 216.198.79.1`, `CNAME www c7519ab3ef44ac1f.vercel-dns-017.com` (Vercel's values for this project);
   the MX/SPF/DKIM/DMARC/autodiscover records are IONOS mail – never touch them, never move the nameservers to Vercel. Plain static site – no build step, Framework Preset "Other".

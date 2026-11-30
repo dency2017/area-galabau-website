@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "area-galabau-website(-stockpilot7|-git-main-stockpilot7)?\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://area-galabau.de/:path*",
+      "permanent": true
+    },
+    {
       "source": "/film.html",
       "destination": "/",
       "permanent": true
