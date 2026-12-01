@@ -53,7 +53,7 @@
       ] },
     { id: 'einblick', title: '„Stein für Stein“ (Baustellenfoto)', q: 'Stimmen die Kurztexte zum Foto? Steinart, Fläche (m²), Ort und Bauzeit bitte unten bei den Fragen – dann ergänzen wir sie.',
       spots: [
-        ['#einblick .lead', 'Natursteinpflaster im Bogenverband – so entsteht die Fläche:'],
+        ['#projekte .lead', 'Natursteinpflaster im Bogenverband – so entsteht die Fläche:'],
         ['#psList span', 'Steine bereitlegen, Schnüre spannen – sie geben Richtung und Höhe vor.'],
         ['#psList span', 'Jeder Stein wird von Hand ins Splittbett gesetzt.'],
         ['#psList span', 'Reihe um Reihe greifen die Bögen ineinander.'],

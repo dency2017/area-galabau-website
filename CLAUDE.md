@@ -115,7 +115,7 @@ Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – 
 - Hero text = the Carrd page's ("Natur in Bestform gemeißelt.", subline, "Kostenloses Erstgespräch", "Unsere Projekte ansehen"), plus a "SCROLL" cue.
 - `#werk` "Erst gezeichnet. Dann gebaut.": the only sketch left on the site – hero-s.webp turns into hero.webp while scrolling
   (sticky stage, 190svh track, `werkUpdate()`). It's the main image representing the work.
-- Projects are no longer a section on the landing page: menu "Projekte ▾" (dropdown on desktop, chips in the phone menu)
+- Projects are no longer a section on the landing page: menu link "Projekte" + button "Alle Projekte" in `#projekte` ("Stein für Stein", was #einblick)
   → galerie.html (before/after `#vorher-nachher` + all photos + tabs; `?k=terrasse` etc. opens a tab). Gallery cards show the
   photo directly (no sketch fade any more).
 - `#einblick` "Stein für Stein": one photo (story/3) + four short steps. Cross-section removed. Services: six equal compact tiles.
