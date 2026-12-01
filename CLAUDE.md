@@ -119,7 +119,7 @@ Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – 
   hero.webp after load ("Erst gezeichnet. Dann gebaut."); then before/after `#vorher-nachher` + all photos + tabs (`?k=terrasse`).
   Cards show the photo directly.
 - faq.html: the FAQ ("Gut zu wissen"), linked from the menu and the contact section. The ?pruefen review loader is on it too.
-- Footer: the square logo is replaced by the name as a wordmark ("AREA" + "GALABAU", letters rise in); header keeps the logo.
+- Footer: the owner's AREA / GALABAU logo (white + amber, transparent) – `img/logo-area.svg`, traced from his image (2026-12-01), inlined in the footer of all pages; AREA rises in, GALABAU fades in. Header keeps the square logo.
 - Phones: tighter sections (56px padding), Projekte steps 2×2, Über-uns figures in one row, review authenticity
   note (§ 5b UWG) in a labelled expandable. `color-scheme: only light` so phones don't auto-darken the site.
 - Page height on a phone: 18 900 px (old live site) → 6 700 px.
