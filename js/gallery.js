@@ -4,11 +4,9 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Each photo exists twice: a pencil sketch (img/*-s.webp) and the photo (card size img/*-c.webp,
-   full size img/*.webp in the lightbox); the
-   finished photo, which gently fades in over the sketch. */
+/* Card = the real photo (card size img/*-c.webp; full size img/*.webp in the lightbox). No sketches here any more. */
 function photoScene(name,alt=''){
-  return `<div class="scene"><img class="sk" src="img/${name}-s.webp" alt="" loading="lazy" decoding="async"><img class="real" src="img/${name}-c.webp" alt="${alt}" loading="lazy" decoding="async"></div>`;
+  return `<div class="scene on"><img class="real" src="img/${name}-c.webp" alt="${alt}" loading="lazy" decoding="async"></div>`;
 }
 const SIZE={p10:[1600,1548],hero:[4,3],p1:[4,3],p2:[3,4],p3:[4,3],p4:[3,4],p5:[4,3],p6:[3,4],p7:[4,3],p8:[3,4],p9:[3,4]};
 
@@ -52,9 +50,6 @@ const LIMIT=+grid.dataset.limit||PROJ.length;
 const counts=PROJ.reduce((a,p)=>(a[p.c]=(a[p.c]||0)+1,a),{});
 if(tabs)tabs.innerHTML=`<button class="tab act" data-c="all" role="tab">Alle<sup>${PROJ.length}</sup></button>`+Object.entries(CATS).map(([k,v])=>`<button class="tab" data-c="${k}" role="tab">${v}<sup>${counts[k]||0}</sup></button>`).join('');
 grid.innerHTML=PROJ.slice(0,LIMIT).map((p,i)=>`<button class="card" data-i="${i}" data-c="${p.c}" aria-label="${p.t} ansehen"><div class="ph">${photoScene(p.img,p.t)}</div><div class="cap"><div><b>${p.t}</b><small>${CATS[p.c]}</small></div><i>→</i></div></button>`).join('');
-// each card "builds" itself when it scrolls into view
-const cardIO=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting){const s=e.target.querySelector('.scene');s.classList.add('anim');setTimeout(()=>s.classList.add('on'),150);cardIO.unobserve(e.target)}}),{threshold:.55});
-$$('.card').forEach(c=>cardIO.observe(c));
 let filt='all';
 const bar=$('#railBar'),rP=$('#rP'),rN=$('#rN');
 function railUI(){if(!bar)return;const max=grid.scrollWidth-grid.clientWidth,k=max>0?grid.scrollLeft/max:0,vis=max>0?grid.clientWidth/grid.scrollWidth:1;

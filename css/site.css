@@ -410,3 +410,56 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
   .gal-head{padding-top:96px}
   .ein-list b{font-size:17px}.ein-list span{font-size:15px}
 }
+
+/* ---------- menu: Projekte dropdown (desktop) / sub-links (phone menu) ---------- */
+.dd{position:relative}
+.dd-btn span{font-size:11px;margin-left:2px;opacity:.7}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;min-width:210px;padding:8px;border-radius:16px;background:var(--paper-2);box-shadow:0 18px 50px rgba(0,0,0,.22);display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px} /* hover bridge */
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s var(--ease),visibility 0s}
+.nav .dd-menu a{color:var(--ink);padding:9px 12px;border-radius:10px;font-size:14.5px}
+.nav .dd-menu a:hover{background:var(--green);color:var(--on-green)}
+.msub{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.mmenu .msub a{font-size:13.5px;letter-spacing:0;padding:7px 12px;border:0;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);color:#e9e9eb}
+.mmenu a:has(+ .msub){border-bottom:0}
+.mmenu{overflow-y:auto}
+
+/* ---------- hero text (from the Carrd page) + scroll cue ---------- */
+.hero-sub{max-width:40ch;margin-top:26px;font-size:19px;line-height:1.5;color:rgba(255,255,255,.9);text-shadow:0 1px 12px rgba(0,0,0,.35);transition:opacity .9s var(--ease) .2s,transform 1s var(--ease) .2s}
+.hero:not(.built) .hero-sub{opacity:0;transform:translateY(14px)}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:38px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:11px;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.scroll-cue i{display:block;width:1px;height:46px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes cue{to{top:100%}}
+
+/* ---------- "Erst gezeichnet. Dann gebaut." – sketch → photo while scrolling ---------- */
+#werk{padding:40px 0 0}
+.werk-track{position:relative;height:190svh}
+.werk{position:sticky;top:0;height:100svh;padding:84px 10px 10px}
+.werk-ph{position:absolute;inset:84px 10px 10px;border-radius:28px;overflow:hidden;background:var(--paper)}
+.werk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.werk-ph .real{opacity:0;will-change:opacity,transform}
+.werk-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(241,238,230,.92) 0%,rgba(241,238,230,.55) 22%,rgba(241,238,230,0) 42%),linear-gradient(0deg,rgba(15,17,14,.45) 0%,rgba(15,17,14,0) 28%)}
+.werk-copy{position:absolute;z-index:2;inset:84px 10px auto;padding-top:34px}
+.werk h2{font-size:clamp(42px,7vw,104px);line-height:.98;margin-top:12px}
+.werk h2 span{display:block}
+.werk .w2{margin-top:.06em;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.werk:not(.built) .w2{opacity:0;transform:translateY(12px)}
+.werk-foot{position:absolute;z-index:2;left:10px;right:10px;bottom:34px}
+.werk-foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#fff;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.werk-foot .btn{text-shadow:none;transition:opacity .6s,transform .25s var(--ease),background .25s}
+.werk:not(.built) .werk-foot .btn{opacity:0;pointer-events:none}
+@media (max-width:640px){
+  .hero-sub{font-size:16px;margin-top:18px}
+  .scroll-cue{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .scroll-cue i{height:30px}
+  .hero-ctas .btn{padding-inline:14px;font-size:14px}
+  .werk{padding:72px 6px 6px}
+  .werk-ph,.werk-copy{inset-inline:6px}.werk-ph{top:72px;bottom:6px}.werk-copy{top:72px;padding-top:26px}
+  .werk h2{font-size:clamp(40px,12vw,56px)}
+  .werk-foot{bottom:calc(92px + env(safe-area-inset-bottom))} /* above the mobile call/inquiry bar */
+  .werk-foot .wrap span{display:none}
+  .werk-foot .btn{flex:1;justify-content:center}
+  .werk-ph img{object-position:52% 50%}
+}
+@media (prefers-reduced-motion:reduce){.scroll-cue i::after{animation:none}}
