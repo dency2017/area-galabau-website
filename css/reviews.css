@@ -56,3 +56,8 @@
   .rv-form{padding:22px;border-radius:22px}
   .rv-rail{gap:12px;padding-inline:16px;scroll-padding-inline:16px}
 }
+/* § 5b UWG note: labelled and one tap away, so it doesn't take half a screen on phones */
+.rv-note-d{border:0;margin-top:12px}
+.rv-note-d summary{font-size:13px;padding:6px 0;color:var(--ink-2);justify-content:flex-start;gap:8px;text-decoration:none}
+.rv-note-d summary::after{width:22px;height:22px;font-size:14px}
+.rv-note-d .rv-note{margin-top:4px}

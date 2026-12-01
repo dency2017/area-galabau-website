@@ -24,4 +24,8 @@
     <image:image><image:loc>https://area-galabau.de/img/ba-after.webp</image:loc></image:image><!-- Hoffläche nach dem Pflastern -->
     <image:image><image:loc>https://area-galabau.de/img/ba-before.webp</image:loc></image:image><!-- Hoffläche vor dem Pflastern, mit verdichtetem Schotterunterbau -->
   </url>
+  <url>
+    <loc>https://area-galabau.de/faq.html</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
 </urlset>

@@ -112,13 +112,17 @@ Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – 
 
 ## Landing page shortened (branch `hero-video`)
 
-- Hero text = the Carrd page's ("Natur in Bestform gemeißelt.", subline, "Kostenloses Erstgespräch", "Unsere Projekte ansehen"), plus a "SCROLL" cue.
-- `#werk` "Erst gezeichnet. Dann gebaut.": the only sketch left on the site – hero-s.webp turns into hero.webp while scrolling
-  (sticky stage, 190svh track, `werkUpdate()`). It's the main image representing the work.
-- Projects are no longer a section on the landing page: menu link "Projekte" + button "Alle Projekte" in `#projekte` ("Stein für Stein", was #einblick)
-  → galerie.html (before/after `#vorher-nachher` + all photos + tabs; `?k=terrasse` etc. opens a tab). Gallery cards show the
-  photo directly (no sketch fade any more).
-- `#einblick` "Stein für Stein": one photo (story/3) + four short steps. Cross-section removed. Services: six equal compact tiles.
+- Hero text = the Carrd page's ("Natur in Bestform gemeißelt.", subline, "Kostenloses Erstgespräch", "Unsere Projekte ansehen") + "SCROLL" cue.
+- Landing order: hero → 01 Projekte (`#projekte`, "Stein für Stein": story/3 + 4 steps + "Alle Projekte") → 02 Leistungen
+  → 03 Ablauf → 04 Über uns → Bewertungen (`#stimmen`) → 05 Kontakt (with a "Gut zu wissen" link to faq.html) → footer.
+- galerie.html ("Projekte" in the menu): the only drawing left on the site is its top banner – hero-s.webp turns into
+  hero.webp after load ("Erst gezeichnet. Dann gebaut."); then before/after `#vorher-nachher` + all photos + tabs (`?k=terrasse`).
+  Cards show the photo directly.
+- faq.html: the FAQ ("Gut zu wissen"), linked from the menu and the contact section. The ?pruefen review loader is on it too.
+- Footer: the square logo is replaced by the name as a wordmark ("AREA" + "GALABAU", letters rise in); header keeps the logo.
+- Phones: tighter sections (56px padding), Projekte steps 2×2, Über-uns figures in one row, review authenticity
+  note (§ 5b UWG) in a labelled expandable. `color-scheme: only light` so phones don't auto-darken the site.
+- Page height on a phone: 18 900 px (old live site) → 6 700 px.
 
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`
 

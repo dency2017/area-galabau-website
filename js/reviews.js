@@ -56,7 +56,7 @@
 
     <div class="rv-rail" id="rvRail" aria-label="Bewertungen – zum Blättern wischen"><p class="rv-empty">Bewertungen werden geladen …</p></div>
     <p class="rv-attr" id="rvAttr"></p>
-    <p class="rv-note"><b>Hinweis zur Echtheit:</b> Google-Bewertungen werden unverändert direkt von Google geladen; wir haben keinen Einfluss darauf, wer sie schreibt. Bewertungen, die über diese Website abgegeben werden, prüfen wir vor der Veröffentlichung von Hand darauf, ob sie zu einem Auftrag von uns passen. Wir sortieren keine Bewertungen nur deshalb aus, weil sie kritisch sind.</p>`;
+    <details class="rv-note-d"><summary>Hinweis zur Echtheit der Bewertungen</summary><p class="rv-note">Google-Bewertungen werden unverändert direkt von Google geladen; wir haben keinen Einfluss darauf, wer sie schreibt. Bewertungen, die über diese Website abgegeben werden, prüfen wir vor der Veröffentlichung von Hand darauf, ob sie zu einem Auftrag von uns passen. Wir sortieren keine Bewertungen nur deshalb aus, weil sie kritisch sind.</p></details>`;
 
   const $ = (s) => root.querySelector(s);
   const form = $('#rvForm'), msg = $('#rvMsg');
