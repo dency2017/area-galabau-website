@@ -13,7 +13,9 @@ Replaces the old Carrd page https://galabau.carrd.co (use it as the content refe
 ## Files
 
 ```
-index.html               landing page: HTML + inline JS (video hero, projects preview, Einblick, services, reviews, form …)
+index.html               landing page: HTML + inline JS (video hero, Projekte, services, reviews, form …)
+faq.html                 FAQ page ("Gut zu wissen")
+img/logo-area.svg        owner's AREA / GALABAU logo (footer)
 galerie.html             gallery page: before/after slider, all project photos with filter tabs, lightbox
 css/site.css             all shared styles (was inline in index.html until 2026-12)
 js/gallery.js            before/after, photo cards (rail on index, grid on galerie.html), lightbox – shared
@@ -100,7 +102,7 @@ What is asked = `ITEMS` / `QUESTIONS` at the top of review.js; a spot = `[css se
 **if you change a text on the page, update its spot too**, or it won't be highlighted (console warns
 "[pruefen] Text nicht gefunden"). After he answers, put his choices into index.html for real and remove the items.
 
-## Hero video (branch `hero-video`, 2026-12)
+## Hero video (live since 2026-12-01)
 
 `<video id="heroVid">` muted, loop, playsinline; an inline script picks `hero-m.mp4` on portrait screens and
 `hero-d.mp4` otherwise (+ matching poster), autoplay unless prefers-reduced-motion; paused when off screen.
@@ -108,9 +110,9 @@ Soft dark gradient on top (`.hero::after`), white headline. `.hero-track` is 200
 slide over the hero after one screen. The video is made by `tools/hero_video.py` **only from real job
 photos** with a depth map (Depth Anything V2 ONNX) for a 3D camera move (parallax), slight gimbal sway,
 cross-fades, seamless loop. Order + camera moves = `SHOTS`. ~14 s, ~3.7 MB each.
-Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – deleted on this branch, still in git history).
+Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – deleted, still in git history).
 
-## Landing page shortened (branch `hero-video`)
+## Landing page shortened (live since 2026-12-01)
 
 - Hero text = the Carrd page's ("Natur in Bestform gemeißelt.", subline, "Kostenloses Erstgespräch", "Unsere Projekte ansehen") + "SCROLL" cue.
 - Landing order: hero → 01 Projekte (`#projekte`, "Stein für Stein": story/3 + 4 steps + "Alle Projekte") → 02 Leistungen
