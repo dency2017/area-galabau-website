@@ -13,7 +13,10 @@ Replaces the old Carrd page https://galabau.carrd.co (use it as the content refe
 ## Files
 
 ```
-index.html               the whole site: HTML + CSS + JS (film hero, gallery, layers, reviews, form …)
+index.html               landing page: HTML + inline JS (video hero, projects preview, Einblick, services, reviews, form …)
+galerie.html             gallery page: before/after slider, all project photos with filter tabs, lightbox
+css/site.css             all shared styles (was inline in index.html until 2026-12)
+js/gallery.js            before/after, photo cards (rail on index, grid on galerie.html), lightbox – shared
 impressum.html           Impressum (yellow .todo = missing info from Armin)
 datenschutz.html         Datenschutzerklärung (same)
 404.html                 "page not found" (Vercel serves it automatically; absolute paths)
@@ -21,9 +24,8 @@ vercel.json              security headers (CSP …), cache rules, redirect /film
 robots.txt, sitemap.xml  for Google (domain inside – change with the custom domain)
 css/fonts.css, fonts/    self-hosted fonts (Latin subset WOFF, made from google/fonts; OFL licences in fonts/)
 css/legal.css            styles of the legal pages + 404
-css/story.css, js/story.js     "Ein Auftrag, Schritt für Schritt" (real job photos, scroll story)
-img/story/               its photos (edited masters .jpg + webp)
-css/layers.css, js/layers.js   cross-section "Was unter dem Pflaster steckt"
+img/story/               job photos; only 3-d/3-m.webp is used (#einblick "Stein für Stein")
+img/hero-video/          hero video hero-d.mp4 (16:9) / hero-m.mp4 (9:16) + posters (tools/hero_video.py)
 css/reviews.css, js/reviews.js reviews section; api/ = Vercel functions for it
 favicon.svg              the "A" square from the logo (white on #4f5057)
 apple-touch-icon.png     same, 180px
@@ -32,10 +34,7 @@ img/<name>.webp          lightbox size (1600)       ┐ made from the .jpg maste
 img/<name>-c.webp        gallery card size (900)    │ with tools/webp.py
 img/<name>-s.webp        pencil-sketch card (900)   ┘ (sketch master: <name>-s.jpg from tools/sketch.py)
 img/ba-before/after(.webp|-m.webp)  before/after slider (aligned with tools/align_before_after.py)
-img/film/d|m/            hero film frames (tools/film.py)
-img/hero-lines.json      pencil strokes of the hero drawing phase (tools/lines.py)
 img/hero-depth.png       depth map, only used by tools/film.py
-img/layers/              the five cross-section stages (tools/align_layers.py)
 img/og.jpg               1200×630 link-preview image (crop of hero.jpg)
 tools/                   Python helpers (not deployed)
 docs/                    PR screenshots (not deployed)
@@ -69,7 +68,7 @@ docs/                    PR screenshots (not deployed)
 
 ## Key features (all in index.html)
 
-- **Hero:** scroll-scrubbed film with a pencil-drawing phase – see "Hero film" below.
+- **Hero:** looping video – see "Hero video" below.
 - **Stacked sections:** `.stack` has `margin-top:-100svh` so it slides up over the hero like a card.
 - **Before/after slider** (`#ba`): real photos, no sketch. Pointer drag anywhere on the image; hidden range input for keyboard.
 - **Gallery** (`#grid.rail`): horizontal scroll-snap carousel. Phone: one card at ~84vw, swipe. Desktop: 3 cards, arrows + mouse drag.
@@ -101,46 +100,22 @@ What is asked = `ITEMS` / `QUESTIONS` at the top of review.js; a spot = `[css se
 **if you change a text on the page, update its spot too**, or it won't be highlighted (console warns
 "[pruefen] Text nicht gefunden"). After he answers, put his choices into index.html for real and remove the items.
 
-## Hero film
+## Hero video (branch `hero-video`, 2026-12)
 
-The owner chose this over a live three.js 3D hero (he found that "low quality"; removed). The hero is a **scroll-scrubbed
-film** (Apple-product-page technique). 64 pre-rendered frames in `img/film/d/` (4:3, desktop) and
-`img/film/m/` (3:4, phones, picked when the screen is portrait), made by `tools/film.py` **only from
-the real photo, its sketch and its depth map** – the sketch turns into colour while the camera glides
-into the garden. Nothing is invented (an AI video test with Veo 3.1 replaced the garden with a
-different one mid-clip – rejected; don't use generative video for real project photos).
-Before the film there's a **pencil-drawing phase** (owner asked for it): the outlines from
-`img/hero-lines.json` draw themselves over the faint sketch – on their own for ~2.6 s after load, then
-scroll continues it (`DRAW_END` = .25 of the hero track); the film runs until `FILM_END` (.85), and the
-strokes fade out as the colour arrives. The track is 420svh (320svh on phones, ≤820px). Scroll picks the frame; the page blends two neighbouring frames, so it stays smooth. Frames load
-coarse-to-fine. Phones load every 2nd frame (`FILM_STEP`, ~2 MB; `?fullfilm` loads all for comparison), desktop all 64 (~7.5 MB). The first frame is a `<picture>` so phones
-only fetch `m/000.webp`. Re-render after changing the hero photo: `python tools/film.py` (needs hero.jpg,
-hero-s.jpg, hero-depth.png). Camera move: `dz, dx, dy` in the script.
+`<video id="heroVid">` muted, loop, playsinline; an inline script picks `hero-m.mp4` on portrait screens and
+`hero-d.mp4` otherwise (+ matching poster), autoplay unless prefers-reduced-motion; paused when off screen.
+Soft dark gradient on top (`.hero::after`), white headline. `.hero-track` is 200svh, so the sections
+slide over the hero after one screen. The video is made by `tools/hero_video.py` **only from real job
+photos** with a depth map (Depth Anything V2 ONNX) for a 3D camera move (parallax), slight gimbal sway,
+cross-fades, seamless loop. Order + camera moves = `SHOTS`. ~14 s, ~3.7 MB each.
+Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – deleted on this branch, still in git history).
 
-## Ein Auftrag, Schritt für Schritt (`#einblick`, `js/story.js`, `css/story.css`)
+## Landing page shortened (branch `hero-video`)
 
-Real job photos (Natursteinpflaster im Bogenverband) told as a scroll story right after the gallery:
-`img/story/1…4` = material & strings / arcs at the house / close-up / finished. Edited only classically
-(exposure, shadows, contrast, white balance, crop – the shoe was cropped out of 4, light sharpening);
-**no AI edits on real job photos** (they're proof of the work; UWG). Masters `img/story/N.jpg`, web
-`N-d.webp` (1400) / `N-m.webp` (900). Step 2 first shows its pencil sketch (`2-s`, from tools/sketch.py)
-and then colours in. Short cross-fades (the photos are from different angles), slow zoom per photo,
-clickable steps, badge "Schritt x von 4", mobile bar hidden while on screen. Track 480svh (420 phones).
-Captions describe only what's visible – stone type, m², town, duration: **TODO Armin** (asked in ?pruefen,
-item `einblick` + question). Owner OK to publish given 2026-11-22 (live).
-
-## Was unter dem Pflaster steckt
-
-**Was unter dem Pflaster steckt** (`#unterbau`, `js/layers.js`, `css/layers.css`) – Replaced an earlier three.js block (owner: "visually plain"). Five photoreal renders of a cut-open
-block (`img/layers/1…5-{d,m}.webp`: Erdreich, Schotter, Splittbett, Pflaster, Fugen), made with OpenArt
-(Kling Image 4.0; each stage made from its neighbour so heights match), aligned with
-`tools/align_layers.py`. Sticky stage over a 520svh track; step i is shown for
-`START + i*SPAN` (short fade at each change, then it holds), the "camera" slowly moves in. Steps in the
-list are clickable (scrolls to the middle of that step; keyboard: Enter). No WebGL. Labelled "Illustration" (it shows the method,
-not a specific job). Labels = `<ol id="ubList">`; on phones the current sentence goes to `#ubCap`, and
-the mobile bar hides while the section is on screen (`inUb` in `chrome()`).
-**No real thicknesses are shown – TODO: Armin bestätigen** before adding any figures.
-
+Projects = 6-card rail + "Zur Galerie" → galerie.html (before/after + all photos + tabs; `?k=terrasse` opens a tab).
+"Ein Auftrag, Schritt für Schritt" became `#einblick` "Stein für Stein": one photo (story/3) + four short steps.
+The cross-section "Was unter dem Pflaster steckt" was removed (css/js/img/layers deleted; in git history).
+Services: six equal compact tiles (3×2 desktop, 2×3 phone). Page height: phone 18 900 → 9 000 px, desktop 20 000 → 7 700 px.
 
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`
 

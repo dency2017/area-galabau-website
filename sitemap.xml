@@ -3,7 +3,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://area-galabau.de/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://area-galabau.de/img/story/3-d.webp</image:loc></image:image><!-- Natursteinpflaster im Bogenverband wird gesetzt -->
+    <image:image><image:loc>https://area-galabau.de/img/hero-video/hero-d.webp</image:loc></image:image><!-- Terrasse mit Blockstufen (Video-Standbild) -->
+  </url>
+  <url>
+    <loc>https://area-galabau.de/galerie.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://area-galabau.de/img/p7.webp</image:loc></image:image><!-- Terrasse mit Blockstufen-Sockel -->
     <image:image><image:loc>https://area-galabau.de/img/p10.webp</image:loc></image:image><!-- Hofpflaster am Bauernhaus -->
     <image:image><image:loc>https://area-galabau.de/img/hero.webp</image:loc></image:image><!-- Sichtschutzzaun, Hochbeete &amp; Terrasse -->
@@ -15,10 +21,6 @@
     <image:image><image:loc>https://area-galabau.de/img/p6.webp</image:loc></image:image><!-- Rollrasen &amp; Terrassenzugang -->
     <image:image><image:loc>https://area-galabau.de/img/p4.webp</image:loc></image:image><!-- Rasenkante mit Kiesbeet -->
     <image:image><image:loc>https://area-galabau.de/img/p9.webp</image:loc></image:image><!-- Unterbau &amp; Natursteinmauer -->
-    <image:image><image:loc>https://area-galabau.de/img/story/1-d.webp</image:loc></image:image><!-- Natursteinpflaster liegt bereit, Schnüre gespannt -->
-    <image:image><image:loc>https://area-galabau.de/img/story/2-d.webp</image:loc></image:image><!-- Erste Bögen aus Natursteinpflaster an der Hauswand -->
-    <image:image><image:loc>https://area-galabau.de/img/story/3-d.webp</image:loc></image:image><!-- Natursteinpflaster im Bogenverband wird gesetzt -->
-    <image:image><image:loc>https://area-galabau.de/img/story/4-d.webp</image:loc></image:image><!-- Fertig verfugtes Natursteinpflaster im Bogenverband -->
     <image:image><image:loc>https://area-galabau.de/img/ba-after.webp</image:loc></image:image><!-- Hoffläche nach dem Pflastern -->
     <image:image><image:loc>https://area-galabau.de/img/ba-before.webp</image:loc></image:image><!-- Hoffläche vor dem Pflastern, mit verdichtetem Schotterunterbau -->
   </url>
