@@ -468,15 +468,10 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 /* ---------- footer: the owner's AREA GALABAU logo (img/logo-area.svg, inline) ---------- */
 :root{color-scheme:only light}
 .wordmark{display:inline-block;line-height:0;text-decoration:none}
-.wordmark.reveal{opacity:1;transform:none} /* the logo animates itself */
-.wm-logo{display:block;width:clamp(220px,24vw,320px);height:auto;overflow:visible}
-/* owner's logo (traced from his image, transparent): AREA rises in, GALABAU fades in after it */
-.wm-a{transform:translateY(18px);opacity:0;transition:transform 1s var(--ease),opacity .8s var(--ease)}
-.wm-g{opacity:0;transition:opacity .9s .5s}
-.wordmark.in .wm-a{transform:none;opacity:1}.wordmark.in .wm-g{opacity:1}
+/* footer: the owner's square AREA logo (same SVG as the header, traced from his PDF), transparent */
+.foot-top .foot-logo{display:block;width:clamp(240px,26vw,360px);height:auto}
 .card-info .who span{font-size:13px;color:#cbccd0;letter-spacing:.04em}
 .card-info .who b{font-size:20px;margin-top:4px}
-@media (prefers-reduced-motion:reduce){.wm-a,.wm-g{transform:none;opacity:1;transition:none}}
 .faq-link{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:16px 18px;border-radius:16px;background:var(--paper);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);transition:background .25s}
 .faq-link b{display:block;font-weight:500;font-size:17px}
 .faq-link span{color:var(--ink-2);font-size:14px}
@@ -532,5 +527,5 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
   /* footer */
   footer{padding:48px 0 100px}
   .foot-big{font-size:clamp(36px,10.5vw,46px)}
-  .wm-logo{width:230px}
+  .foot-top .foot-logo{width:240px}
 }
