@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#4f5057">
 <meta name="color-scheme" content="only light">
 <meta name="description" content="Meisterbetrieb für Garten- und Landschaftsbau in Ravensburg, Friedrichshafen, Weingarten und am Bodensee. Pflaster, Terrassen, Zäune, Rollrasen. Kostenlose Besichtigung, Festpreis-Garantie.">
-<link rel="stylesheet" href="css/reviews.css?v=0312a">
+<link rel="stylesheet" href="css/reviews.css?v=0312b">
 <!-- Link previews (WhatsApp, Facebook …) + business data for Google. TODO: add the full address (house number + postcode) once Armin confirms it. -->
 <link rel="canonical" href="https://area-galabau.de/">
 <meta property="og:type" content="website">
@@ -162,7 +162,7 @@
 </script>
 <link rel="preload" href="fonts/inter-tight-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=2911b">
-<link rel="stylesheet" href="css/site.css?v=0312a">
+<link rel="stylesheet" href="css/site.css?v=0312b">
 </head>
 <body>
 
@@ -420,11 +420,8 @@ requestAnimationFrame(()=>setTimeout(()=>hero.classList.add('built'),reduce?0:25
 new IntersectionObserver(en=>{if(reduce)return;const v=en[0].isIntersecting;if(v){const p=vid.play();p&&p.catch(()=>{})}else vid.pause()},{threshold:.05}).observe(hero);
 let ticking=false,lastY=0;
 function heroUpdate(){
-  // as the sections slide up, the hero shrinks a little and darkens (card effect)
+  // the SCROLL cue fades out as soon as the visitor starts scrolling
   const q=reduce?0:clamp(scrollY/innerHeight);
-  hero.style.transform=q>0?`scale(${1-.06*q})`:'';
-  hero.style.borderRadius=q>0?`${28*q}px`:'';
-  shade.style.opacity=(q*.45).toFixed(3);
   cue.style.opacity=clamp(1-q*4);
 }
 const cue=$('#scrollCue');
@@ -433,10 +430,10 @@ const cue=$('#scrollCue');
 const hdr=$('#hdr'), mbar=$('#mbar');
 function chrome(){
   const y=scrollY;
-  hdr.classList.toggle('solid',y>track.offsetHeight-innerHeight*1.2);
+  hdr.classList.toggle('solid',y>track.offsetHeight-innerHeight*.2);
   hdr.classList.toggle('hide',y>lastY&&y>innerHeight*2&&!document.body.classList.contains('menu-open'));
   const k=$('#kontakt').getBoundingClientRect();
-  mbar.classList.toggle('show',y>track.offsetHeight-innerHeight*1.2&&!(k.top<innerHeight&&k.bottom>0));
+  mbar.classList.toggle('show',y>track.offsetHeight-innerHeight*.2&&!(k.top<innerHeight&&k.bottom>0));
   lastY=y;
 }
 addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{heroUpdate();chrome();ticking=false});ticking=true}},{passive:true});
@@ -523,6 +520,6 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   show(si+1);form.scrollIntoView({behavior:'smooth',block:'nearest'})});
 </script>
 <script>/* owner review mode: ?pruefen (also ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin) → js/review.js */if(/[?&](pr(ue|ü|u)f(en|ung)|armin)(=|&|$)/.test(decodeURIComponent(location.search).toLowerCase())){const s=document.createElement('script');s.src='js/review.js?v=9';document.head.appendChild(s)}</script>
-<script src="js/reviews.js?v=0312a" defer></script>
+<script src="js/reviews.js?v=0312b" defer></script>
 </body>
 </html>

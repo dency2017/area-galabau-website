@@ -71,7 +71,7 @@ docs/                    PR screenshots (not deployed)
 ## Key features (all in index.html)
 
 - **Hero:** looping video – see "Hero video" below.
-- **Stacked sections:** `.stack` has `margin-top:-100svh` so it slides up over the hero like a card.
+- **No slide-over:** since 2026-12-03 the hero is one normal screen (`.hero-track` 100svh, `.hero` not sticky) and the sections below simply scroll after it (owner didn't want them sliding over the hero).
 - **Before/after slider** (`#ba`): real photos, no sketch. Pointer drag anywhere on the image; hidden range input for keyboard.
 - **Gallery** (`#grid.rail`): horizontal scroll-snap carousel. Phone: one card at ~84vw, swipe. Desktop: 3 cards, arrows + mouse drag.
   Filter tabs by category. Cards fade sketch→photo when they come into view.
@@ -106,8 +106,7 @@ What is asked = `ITEMS` / `QUESTIONS` at the top of review.js; a spot = `[css se
 
 `<video id="heroVid">` muted, loop, playsinline; an inline script picks `hero-m.mp4` on portrait screens and
 `hero-d.mp4` otherwise (+ matching poster), autoplay unless prefers-reduced-motion; paused when off screen.
-Soft dark gradient on top (`.hero::after`), white headline. `.hero-track` is 200svh, so the sections
-slide over the hero after one screen. The video is made by `tools/hero_video.py` **only from real job
+Soft dark gradient on top (`.hero::after`), white headline. `.hero-track` is 100svh; the page scrolls on normally. The video is made by `tools/hero_video.py` **only from real job
 photos** with a depth map (Depth Anything V2 ONNX) for a 3D camera move (parallax), slight gimbal sway,
 cross-fades, seamless loop. Order + camera moves = `SHOTS`. ~14 s, ~3.7 MB each.
 Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – deleted, still in git history).
