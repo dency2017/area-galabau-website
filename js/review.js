@@ -185,13 +185,13 @@
 .rvw-it em{font-style:normal;font-size:12.5px;color:#55584F}
 .rvw-ch{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:6px;cursor:pointer;box-shadow:inset 0 0 0 1px #E4DFD3}
 .rvw-ch input{margin-top:3px;accent-color:#7d9a35;width:18px;height:18px;flex:none}
-.rvw-ch.on{box-shadow:inset 0 0 0 2px #ffbb3d}
+.rvw-ch.on{box-shadow:inset 0 0 0 2px #B25E31}
 .rvw-ch small{display:block;color:#55584F;font-size:13px;margin-top:2px}
 .rvw-body textarea,.rvw-body input[type=text]{width:100%;font:inherit;border:0;border-radius:10px;padding:10px 12px;background:#fff;box-shadow:inset 0 0 0 1px #D9D4C7;margin:4px 0 10px;color:inherit}
 .rvw-body textarea{min-height:76px;resize:vertical}
 .rvw-body label.l{display:block;font-size:13.5px;color:#55584F;margin-top:6px}
 .rvw-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.rvw-btn{border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:#ffbb3d;color:#45464c}
+.rvw-btn{border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:#B25E31;color:#fff}
 .rvw-btn.g{background:#EDE9DF;color:#1F211C;font-weight:500}
 .rvw-msg{font-size:14px;margin-top:10px;color:#55584F}
 #rvwIntro{position:fixed;inset:0;z-index:210;background:rgba(31,33,28,.55);display:grid;place-items:center;padding:20px}

@@ -1,10 +1,10 @@
 /* Impressum + Datenschutz */
-:root{--paper:#F1EEE6;--paper-2:#FAF8F3;--ink:#1F211C;--ink-2:#55584F;--line:#D9D4C7;--green:#ffbb3d;--dark:#4f5057}
+:root{--paper:#F1EEE6;--paper-2:#FAF8F3;--ink:#1F211C;--ink-2:#55584F;--line:#D9D4C7;--green:#B25E31;--dark:#4f5057}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100svh;display:flex;flex-direction:column;font-family:"Inter Tight",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-main a{background:rgba(255,187,61,.38);border-radius:3px;padding:0 2px;transition:background .2s}
+main a{background:rgba(194,106,58,.22);border-radius:3px;padding:0 2px;transition:background .2s}
 main a:hover{background:var(--green);color:var(--dark)}
 .hdr{background:var(--dark);color:#fff}
 .hdr .in{width:min(860px,100% - 40px);margin:auto;height:64px;display:flex;align-items:center;justify-content:space-between}

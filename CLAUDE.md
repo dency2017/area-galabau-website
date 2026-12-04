@@ -44,6 +44,9 @@ docs/                    PR screenshots (not deployed)
 
 ## Brand rules (from the owner)
 
+> **Branch `terracotta` (2026-12-05, preview only):** accent = terracotta `#C26A3A` (`--brand`, highlight boxes) / `#B25E31` (`--green`, buttons, 4.6:1 with white) / hover `#9E4F27`; text on it is **white** (`--on-green:#fff`); on the dark grey `--green-on-dark:#F4B898`. `main` still uses amber.
+
+
 - **Colours:** `#ffbb3d` (amber – owner's choice 2026-11-29, replaced the earlier green `#a6ca4f`; the CSS variable is still called `--green`) for buttons, highlights, active states. `#4f5057` (grey) for navbar, dark sections, footer.
   Background paper `#F1EEE6` / `#FAF8F3`, ink `#1F211C`.
 - **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid amber background box** – never an underline.
