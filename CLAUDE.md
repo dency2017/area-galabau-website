@@ -27,6 +27,7 @@ robots.txt, sitemap.xml  for Google (domain inside – change with the custom do
 css/fonts.css, fonts/    self-hosted fonts (Latin subset WOFF, made from google/fonts; OFL licences in fonts/)
 css/legal.css            styles of the legal pages + 404
 img/story/               job photos; only 3-d/3-m.webp is used (#einblick "Stein für Stein")
+img/ablauf/umsetzung.mp4 work clip in #ablauf next to step 04 (from the owner's AREA.mp4: 6.6 s forward+backward loop, 640×800, ~350 KB, lazy-loaded)
 img/hero-video/          hero video hero-d.mp4 (16:9) / hero-m.mp4 (9:16) + posters (tools/hero_video.py)
 css/reviews.css, js/reviews.js reviews section; api/ = Vercel functions for it
 favicon.svg              the "A" square from the logo (white on #4f5057)
