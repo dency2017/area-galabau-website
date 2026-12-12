@@ -132,7 +132,7 @@ Idea taken from schuckert-bau.de (letters of the name as the service menu), made
 logo squares – **A**ußenanlagen (Pflaster & Terrassen), **R**asen & Garten, **E**rde & Einfriedung (Erdarbeiten & Zaun),
 **A**rmin (contact person). Each has keywords that swap the photo (only real job photos from `PROJ`; Armin = work-clip still)
 and a CTA that ticks the matching services in the inquiry form. Data = `AREA` in index.html; `SVC` stays for the form.
-Arrow keys switch letters (tablist). The old 6 tiles (`.svc`) are no longer rendered.
+Shown as **sliding cards** (`.am-track`, scroll-snap, one card per letter, the next one peeks in): swipe on phones, drag/arrows on desktop; the letter buttons jump to a card and follow the swipe. Arrow keys switch letters (tablist). The old 6 tiles (`.svc`) are no longer rendered.
 `.ticker`: scrolling service strip right under the hero (static with reduced motion).
 
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`
