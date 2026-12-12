@@ -126,6 +126,15 @@ Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – 
   note (§ 5b UWG) in a labelled expandable. `color-scheme: only light` so phones don't auto-darken the site.
 - Page height on a phone: 18 900 px (old live site) → 6 700 px.
 
+## Leistungen as A-R-E-A + service strip (branch `leistungen-area`, 2026-12-12)
+
+Idea taken from schuckert-bau.de (letters of the name as the service menu), made our own: four buttons styled like the
+logo squares – **A**ußenanlagen (Pflaster & Terrassen), **R**asen & Garten, **E**rde & Einfriedung (Erdarbeiten & Zaun),
+**A**rmin (contact person). Each has keywords that swap the photo (only real job photos from `PROJ`; Armin = work-clip still)
+and a CTA that ticks the matching services in the inquiry form. Data = `AREA` in index.html; `SVC` stays for the form.
+Arrow keys switch letters (tablist). The old 6 tiles (`.svc`) are no longer rendered.
+`.ticker`: scrolling service strip right under the hero (static with reduced motion).
+
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`
 
 Above the FAQ. Two sources, merged in one swipeable rail:

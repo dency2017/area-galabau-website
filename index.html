@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#4f5057">
 <meta name="color-scheme" content="only light">
 <meta name="description" content="Meisterbetrieb für Garten- und Landschaftsbau in Ravensburg, Friedrichshafen, Weingarten und am Bodensee. Pflaster, Terrassen, Zäune, Rollrasen. Kostenlose Besichtigung, Festpreis-Garantie.">
-<link rel="stylesheet" href="css/reviews.css?v=1112a">
+<link rel="stylesheet" href="css/reviews.css?v=1212a">
 <!-- Link previews (WhatsApp, Facebook …) + business data for Google. TODO: add the full address (house number + postcode) once Armin confirms it. -->
 <link rel="canonical" href="https://area-galabau.de/">
 <meta property="og:type" content="website">
@@ -162,7 +162,7 @@
 </script>
 <link rel="preload" href="fonts/inter-tight-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=2911b">
-<link rel="stylesheet" href="css/site.css?v=1112a">
+<link rel="stylesheet" href="css/site.css?v=1212a">
 </head>
 <body>
 
@@ -212,6 +212,11 @@
   </div>
 
   <div class="stack">
+    <!-- scrolling service strip (doubled content for a seamless loop; static for reduced motion) -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-in">
+      <span>Pflasterarbeiten</span><span>Terrassenbau</span><span>Gartengestaltung</span><span>Rollrasen</span><span>Zaunbau</span><span>Erdarbeiten</span><span>Ravensburg &amp; Bodensee</span>
+      <span>Pflasterarbeiten</span><span>Terrassenbau</span><span>Gartengestaltung</span><span>Rollrasen</span><span>Zaunbau</span><span>Erdarbeiten</span><span>Ravensburg &amp; Bodensee</span>
+    </div></div>
     <!-- 01b A JOB IN DETAIL: one real photo + the steps in short (TODO Armin: stone type, m², town, duration – asked in ?pruefen) -->
     <section id="projekte" aria-labelledby="psH">
       <div class="wrap ein">
@@ -241,7 +246,18 @@
           <div><div class="num"><b>02</b> Leistungen</div><h2>Alles für Ihren <em>Außenbereich.</em></h2></div>
           <p class="lead">Von den Erdarbeiten bis zum letzten Rasenstück – alles aus einer Hand, mit Festpreis-Garantie.</p>
         </div>
-        <div class="svc" id="svc"></div>
+        <div class="area-menu reveal" id="areaMenu">
+          <div class="am-letters" role="tablist" aria-label="Leistungen nach Buchstaben"></div>
+          <div class="am-panel" id="amPanel" role="tabpanel">
+            <figure class="am-ph"><img id="amImg" alt="" width="900" height="1200" decoding="async"><figcaption id="amCap"></figcaption></figure>
+            <div class="am-txt">
+              <h3 id="amT"></h3><p id="amD"></p>
+              <div class="am-hint">Stichwort antippen – Foto ansehen</div>
+              <div class="am-keys" id="amKeys"></div>
+              <a class="btn" id="amCta" href="#kontakt">Anfragen <span class="arr">→</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -471,9 +487,42 @@ const SVC=[
   {k:'erde',t:'Erdarbeiten',d:'Aushub, Planierung und Unterbau als solide Grundlage für jedes Projekt.',c:['Aushub','Planierung','Unterbau']},
   {k:'rasen',t:'Rollrasen',d:'Sofort grün: fachgerecht vorbereitet und verlegt.',c:['Bodenvorbereitung','Verlegung']},
 ];
-$('#svc').innerHTML=SVC.map(s=>`<article class="sv reveal${s.f?' feat':''}"><svg class="ico" viewBox="0 0 52 52">${ICON[s.k]}</svg><a class="go" href="#kontakt" aria-label="${s.t} anfragen" data-svc="${s.t}">→</a><h3>${s.t}</h3><p>${s.d}</p><div class="chips">${s.c.map(c=>`<span>${c}</span>`).join('')}</div></article>`).join('');
+/* AREA letter menu: A-R-E-A, each letter a field of work; keywords swap the photo (real job photos only) */
+const AREA=[
+  {l:'A',n:'Außenanlagen',t:'Pflaster & Terrassen',d:'Einfahrten, Höfe, Wege und Terrassen – in Naturstein oder Beton, auf tragfähigem Unterbau.',svc:['Pflasterarbeiten','Terrassenbau'],
+   k:[['Terrassen','p1','Großformat-Terrasse mit Stufen'],['Einfahrten & Höfe','p10','Hofpflaster am Bauernhaus'],['Naturstein','p2','Naturstein-Blockstufen'],['Wege','p5','Trittplatten im Kiesweg'],['Beton','p8','Betonpflaster mit Sichtbetonstelen']]},
+  {l:'R',n:'Rasen & Garten',t:'Rasen & Gartengestaltung',d:'Rollrasen, Beete, Kies und saubere Kanten – auf Wunsch besonders pflegeleicht.',svc:['Rollrasen','Gartengestaltung'],
+   k:[['Rollrasen','p6','Rollrasen & Terrassenzugang'],['Rasenkanten','p4','Rasenkante mit Kiesbeet'],['Hochbeete','hero','Sichtschutzzaun, Hochbeete & Terrasse'],['Kies & Rasen','p3','Rasen, Terrasse & Kiesstreifen']]},
+  {l:'E',n:'Erde & Einfriedung',t:'Erdarbeiten & Zaunbau',d:'Aushub, Planierung und Unterbau als solide Grundlage – dazu Sichtschutz und klare Grundstücksgrenzen.',svc:['Erdarbeiten','Zaunbau'],
+   k:[['Unterbau','p9','Unterbau & Natursteinmauer'],['Mauern','p9','Unterbau & Natursteinmauer'],['Sichtschutz','hero','Sichtschutzzaun, Hochbeete & Terrasse']]},
+  {l:'A',n:'Armin',t:'Ihr Ansprechpartner',d:'Armin Besirevic – ein Ansprechpartner von der Besichtigung bis zur Übergabe. Kein Weiterreichen, kurze Wege.',svc:[],
+   k:[['Bei der Arbeit','ablauf/umsetzung','Unterbau verdichten mit der Rüttelplatte'],['Anrufen','tel',''],['WhatsApp','wa','']]},
+];
+const amL=$('#areaMenu .am-letters');
+amL.innerHTML=AREA.map((a,i)=>`<button class="am-l" role="tab" id="amTab${i}" aria-controls="amPanel" aria-selected="${i?'false':'true'}" tabindex="${i?-1:0}"><b>${a.l}</b><span>${a.n}</span></button>`).join('');
+const amImg=$('#amImg'),amCap=$('#amCap');
+function amPhoto(src,cap){
+  const url=src.startsWith('ablauf/')?`img/${src}.webp`:`img/${src}-c.webp`;
+  if(amImg.getAttribute('src')===url){amCap.textContent=cap;return}
+  amImg.classList.add('fade');
+  const im=new Image();im.onload=()=>{amImg.src=url;amImg.alt=cap;amCap.textContent=cap;amImg.classList.remove('fade')};im.src=url;
+}
+function amShow(i){
+  const a=AREA[i];
+  $$('.am-l').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+  $('#amPanel').setAttribute('aria-labelledby','amTab'+i);
+  $('#amT').textContent=a.t;$('#amD').textContent=a.d;
+  $('#amKeys').innerHTML=a.k.map((k,j)=>k[1]==='tel'?`<a class="am-k" href="tel:+4917620785893">📞 0176 20785893</a>`:k[1]==='wa'?`<a class="am-k" href="https://wa.me/4917620785893" target="_blank" rel="noopener">WhatsApp</a>`:`<button class="am-k" aria-pressed="${j?'false':'true'}" data-j="${j}">${k[0]}</button>`).join('');
+  $$('#amKeys button').forEach(b=>{const go=()=>{const k=a.k[+b.dataset.j];$$('#amKeys button').forEach(x=>x.setAttribute('aria-pressed',x===b));amPhoto(k[1],k[2])};
+    b.addEventListener('click',go);b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)go()})});
+  amPhoto(a.k[0][1],a.k[0][2]);
+  const cta=$('#amCta');cta.dataset.svc=a.svc.join('|');cta.innerHTML=(i===3?'Armin kontaktieren':`${a.t} anfragen`)+' <span class="arr">→</span>';
+}
+$$('.am-l').forEach((b,i)=>{b.addEventListener('click',()=>amShow(i));
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:3))%4;$$('.am-l')[n].focus();amShow(n)}})});
+$('#amCta').addEventListener('click',e=>{(e.currentTarget.dataset.svc||'').split('|').filter(Boolean).forEach(v=>{const c=$(`#svcOpts input[value="${v}"]`);if(c)c.checked=true})});
+amShow(0);
 $('#svcOpts').innerHTML=SVC.map(s=>`<label class="opt"><input type="checkbox" name="svc" value="${s.t}"><span>${s.t}</span></label>`).join('')+`<label class="opt"><input type="checkbox" name="svc" value="Sonstiges"><span>Sonstiges</span></label>`;
-$$('.sv .go').forEach(a=>a.addEventListener('click',()=>{const i=$(`#svcOpts input[value="${a.dataset.svc}"]`);if(i)i.checked=true}));
 
 /* ---------- reveal on scroll + counters ---------- */
 const io=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
@@ -531,6 +580,6 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   show(si+1);form.scrollIntoView({behavior:'smooth',block:'nearest'})});
 </script>
 <script>/* owner review mode: ?pruefen (also ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin) → js/review.js */if(/[?&](pr(ue|ü|u)f(en|ung)|armin)(=|&|$)/.test(decodeURIComponent(location.search).toLowerCase())){const s=document.createElement('script');s.src='js/review.js?v=9';document.head.appendChild(s)}</script>
-<script src="js/reviews.js?v=1112a" defer></script>
+<script src="js/reviews.js?v=1212a" defer></script>
 </body>
 </html>
