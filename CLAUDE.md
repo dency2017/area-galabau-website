@@ -132,7 +132,7 @@ Idea taken from schuckert-bau.de (letters of the name as the service menu), made
 logo squares – **A**ußenanlagen (Pflaster & Terrassen), **R**asen & Garten, **E**rde & Einfriedung (Erdarbeiten & Zaun),
 **A**rmin (contact person). Each has keywords that swap the photo (only real job photos from `PROJ`; Armin = work-clip still)
 and a CTA that ticks the matching services in the inquiry form. Data = `AREA` in index.html; `SVC` stays for the form.
-Shown as **sliding cards** (`.am-track`, scroll-snap, one card per letter, the next one peeks in): swipe on phones, drag/arrows on desktop; the letter buttons jump to a card and follow the swipe. Arrow keys switch letters (tablist). The old 6 tiles (`.svc`) are no longer rendered.
+Shown as a **sticky letter column + stacking cards** (`.area-stack`, like schuckert-bau.de's S-T-A-R-K): the letters are the logo's own strokes without their squares (`GLY` in index.html, header-logo coordinates, stroke 28); while a card scrolls in, its letter's square draws itself around it (SVG `rect` with `pathLength=1`, `--p` 0→1), so after the last card the column reads as the full AREA logo. Tapping a letter scrolls to its card. Cards are `position:sticky` and stack (alternating grey/paper). Phone: the column becomes a sticky row of 4 letters above the cards. Reduced motion: squares fully drawn.
 `.ticker`: scrolling service strip right under the hero (static with reduced motion).
 
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`
