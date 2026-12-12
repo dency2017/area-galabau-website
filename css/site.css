@@ -581,7 +581,7 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 .am-k[aria-pressed="true"]{background:var(--green);color:var(--on-green);box-shadow:none}
 .am-k:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .area-stack{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;align-items:start}
-.as-col{position:sticky;top:28px;z-index:6;background:var(--dark);border-radius:22px;padding:22px 20px 18px;color:#fff}
+.as-col{position:sticky;top:84px;z-index:6;background:var(--dark);border-radius:22px;padding:22px 20px 18px;color:#fff}
 .as-letters{display:flex;flex-direction:column;gap:14px}
 .as-l{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;border-radius:10px;--p:0}
 .as-l:focus-visible{outline:2px solid var(--green-on-dark);outline-offset:4px}
@@ -597,7 +597,7 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 .as-hint{margin-top:16px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .as-cards{padding-bottom:8vh}
 .as-mark,.as-end{display:block;height:0}
-.as-card{position:sticky;top:calc(28px + var(--i)*22px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;
+.as-card{position:sticky;top:calc(84px + var(--i)*22px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;
   min-height:430px;margin-bottom:34px;padding:22px;border-radius:26px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 -14px 40px rgba(20,25,20,.14)}
 .as-card .am-ph{aspect-ratio:4/3}
 .as-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
@@ -611,13 +611,13 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 .as-card.dark .am-k[aria-pressed="true"]{background:var(--green);color:var(--on-green);box-shadow:none}
 @media (max-width:900px){
   .area-stack{grid-template-columns:1fr;gap:14px}
-  .as-col{top:10px;padding:12px 14px;border-radius:18px}
+  .as-col{top:68px;padding:12px 14px;border-radius:18px}
   .as-letters{flex-direction:row;justify-content:space-between;gap:6px}
   .as-l{flex-direction:column;gap:6px;flex:1}
   .gly{width:44px;height:44px}
   .as-lab{font-size:11px;text-align:center}
   .as-hint{display:none}
-  .as-card{top:calc(112px + var(--i)*12px);grid-template-columns:1fr;gap:14px;min-height:0;padding:14px;margin-bottom:22px;border-radius:20px}
+  .as-card{top:calc(170px + var(--i)*10px);grid-template-columns:1fr;gap:14px;min-height:0;padding:14px;margin-bottom:22px;border-radius:20px}
   .as-card .am-ph{aspect-ratio:16/10}
   .as-head{gap:12px;margin-bottom:8px}.as-head .gly{width:40px;height:40px}
   .as-card .am-txt h3{font-size:24px}
@@ -626,3 +626,16 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
   .as-card .am-k{padding:7px 12px;font-size:13.5px}
   .as-card .btn{width:100%;justify-content:center}
 }
+
+.am-ph img.portrait{object-position:50% 8%}
+@media (max-width:900px){.as-card .am-ph:has(img.portrait){aspect-ratio:5/4}}
+/* footer logo draws itself once (js adds .fd-ready → .fd-go → .fd-done) */
+.foot-draw{position:relative}
+.fd-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.fd-ov line,.fd-ov rect{stroke-dasharray:1;stroke-dashoffset:1}
+.fd-ready .foot-logo path{opacity:0;transition:opacity 1s ease}
+.fd-go .fd-ov line{transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1) var(--d);stroke-dashoffset:0}
+.fd-go .fd-ov rect{transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1) var(--d);stroke-dashoffset:0}
+.fd-done .foot-logo path{opacity:1}
+.fd-done .foot-logo path+path{opacity:1;transition-delay:.25s}
+.fd-done .fd-ov{opacity:0;transition:opacity .9s ease}
