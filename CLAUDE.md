@@ -205,7 +205,7 @@ when a page loads. Keep it true:
 - Confirm the Carrd-sourced facts listed above.
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
 - ~~Google Search Console~~ done 2026-12-13: Domain property `area-galabau.de` in area.galabau@gmail.com, verified via TXT `google-site-verification=DCT8sm-…` at IONOS (keep that record!), sitemap submitted, homepage indexing requested.
-- Google Business Profile (verified, in area.galabau@gmail.com; 7 reviews, Instagram instagram.com/area_galabau): website set to https://area-galabau.de 2026-12-13. Still: remove the unverified duplicate entry (02494852121319485958), add the info@ Google account as owner, new address (see below).
+- Google Business Profile (verified, in area.galabau@gmail.com; 7 reviews, Instagram instagram.com/area_galabau): website https://area-galabau.de (approved 2026-12-13); unverified duplicate entry removed 2026-12-13. Google profiles have no e-mail field. info@area-galabau.de is NOT usable as a normal Google account: it belongs to a half-finished Google Workspace sign-up (redirects to the Workspace checkout) – don't buy Workspace, mail stays at IONOS.
 - Address changed to Franz-Liszt-Weg 1, 88214 Ravensburg (2026-12-13): updated on the site (contact, footers, JSON-LD, Impressum, Datenschutz) and in the Google profile (pending Google review; Google may ask for re-verification).
 - Owner: set `SMTP_PASS` in Vercel (Production) and redeploy, then send a test inquiry.
 - Owner: sign the IONOS AV contract (Datenschutz has a yellow note until then).
