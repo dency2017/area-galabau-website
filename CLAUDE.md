@@ -70,7 +70,7 @@ docs/                    PR screenshots (not deployed)
 - **info@area-galabau.de** (IONOS Mail Basic, since 2026-11-29; IMAP imap.ionos.de:993 SSL, SMTP smtp.ionos.de:587 TLS). The old
   area.galabau@gmail.com is no longer shown on the site.
 - 0176 20785893 → `tel:+4917620785893`, WhatsApp `https://wa.me/4917620785893`
-- **Questionnaire answers (Armin, 2026-12-13):** 60 projects (not 300+) → "60+"; **no Festpreis-Garantie** (removed everywhere; step 03 is now "Angebot"); 24 h reply, free visit, opening hours Mo–Fr 8–18 / Sa 9–13 confirmed; review-authenticity note confirmed; **Meister / "seit 2012" not confirmed → removed** (stat now "0 € Besichtigung"); USt-IdNr. DE365292700; extra towns Lindau, Stockach, Biberach, Memmingen, Sonthofen; customers agreed to photos, **no town names on projects**; Über-uns text = his own words (personal "Ich"); he does **not** want the palisade photo in Über uns (now the work-clip still until he sends another); Instagram @area_galabau linked in footer + JSON-LD; colour grey, A-R-E-A ok; graph paper "ja und nein" (ask). Still open: Rechtsform, Kammer, Meister, Schlichtung, team size, career timeline, footprints. The ?pruefen items for these are now outdated.
+- **Questionnaire answers (Armin, 2026-12-13):** 60 projects (not 300+) → "60+"; **no Festpreis-Garantie** (removed everywhere; step 03 is now "Angebot"); 24 h reply, free visit, opening hours Mo–Fr 8–18 / Sa 9–13 confirmed; review-authenticity note confirmed; **Meister / "seit 2012" not confirmed → removed** (stat now "0 € Besichtigung"); USt-IdNr. DE365292700; extra towns Lindau, Stockach, Biberach, Memmingen, Sonthofen; customers agreed to photos, **no town names on projects**; Über-uns text = his own words (personal "Ich"); he does **not** want the palisade photo in Über uns (now the work-clip still until he sends another); Instagram @area_galabau linked in footer + JSON-LD; colour grey, A-R-E-A ok; graph paper "ja und nein" (ask). **Unanswered items stay off the site (owner 2026-12-13):** no Rechtsform, Kammer/Meister, Schlichtung lines in the Impressum, no career timeline. Figures row (`.stats`: 0 € / 60+ / 5,0 / 24 h) removed from Über uns on owner's request. Impressum + Datenschutz have no gaps now → `noindex` removed, both in sitemap.xml (still: legal check recommended). The ?pruefen items are outdated.
   Safe wording for each is in the doc "AREA Galabau – text drafts for Armin" (https://claude.ai/artifact/XgzaGcunMtg2BNwFQdDx5b), plus the Über uns drafts and his open questions.
 - The Google rating in the hero strip and the Über uns figure (`[data-g-rating]`) is updated live by js/reviews.js; "5,0" in the HTML is only the fallback.
 
@@ -202,7 +202,7 @@ when a page loads. Keep it true:
 
 ## Still to do
 
-- **Impressum / Datenschutz**: pages exist; fill the yellow gaps (address, Rechtsform, USt-IdNr., Kammer/Meister) and remove `noindex`.
+- Impressum / Datenschutz complete as far as Armin answered (2026-12-13), noindex removed; have them checked by a lawyer / generator.
 - Confirm the Carrd-sourced facts listed above.
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
 - ~~Google Search Console~~ done 2026-12-13: Domain property `area-galabau.de` in area.galabau@gmail.com, verified via TXT `google-site-verification=DCT8sm-…` at IONOS (keep that record!), sitemap submitted, homepage indexing requested.
