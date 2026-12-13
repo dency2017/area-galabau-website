@@ -18,6 +18,7 @@ faq.html                 FAQ page ("Gut zu wissen")
 img/logo-area.svg        owner's AREA / GALABAU logo (footer)
 galerie.html             gallery page: before/after slider, all project photos with filter tabs, lightbox
 css/site.css             all shared styles (was inline in index.html until 2026-12)
+js/paper.js              graph-paper sketch layer (all pages)
 js/gallery.js            before/after, photo cards (rail on index, grid on galerie.html), lightbox – shared
 impressum.html           Impressum (yellow .todo = missing info from Armin)
 datenschutz.html         Datenschutzerklärung (same)
@@ -32,6 +33,7 @@ img/hero-video/          hero video hero-d.mp4 (16:9) / hero-m.mp4 (9:16) + post
 css/reviews.css, js/reviews.js reviews section; api/ = Vercel functions for it
 favicon.svg              the "A" square from the logo (white on #4f5057)
 apple-touch-icon.png     same, 180px
+img/armin(.jpg|.webp|-c.webp) Armin's portrait in #ueber
 img/<name>.jpg           masters of the real photos (not loaded by the site, except og.jpg)
 img/<name>.webp          lightbox size (1600)       ┐ made from the .jpg masters
 img/<name>-c.webp        gallery card size (900)    │ with tools/webp.py
@@ -45,13 +47,15 @@ docs/                    PR screenshots (not deployed)
 
 ## Brand rules (from the owner)
 
-- **Colours:** `#ffbb3d` (amber – owner's choice 2026-11-29, replaced the earlier green `#a6ca4f`; the CSS variable is still called `--green`) for buttons, highlights, active states. `#4f5057` (grey) for navbar, dark sections, footer.
+- **Colours:** accent = **charcoal `#26272b`** with white text on the light paper, and **mist `#e3e4e7`** with charcoal text on the grey
+  surfaces (header, menu, `.dark` sections, footer, ticker, letter column, grey cards, mobile bar) – owner's choice 2026-12-13 on branch
+  `leistungen-area`, replacing amber `#ffbb3d` (which had replaced green `#a6ca4f`). The CSS variables keep their old names:
+  `--green` = accent, `--on-green` = text on it, `--green-on-dark` = light accent text on grey; the grey surfaces override them in one rule
+  at the end of site.css – add any new grey surface to that rule. `#4f5057` (grey) for navbar, dark sections, footer.
   Background paper `#F1EEE6` / `#FAF8F3`, ink `#1F211C`.
-- **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid amber background box** – never an underline.
+- **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid accent box** (charcoal, or mist on grey) – never an underline.
   The owner explicitly asked: no underlines anywhere.
-- **Text on amber is `--on-green` = `#45464c`** (5.6:1). White on amber is 1.7:1 – never use it. Amber as text on the light paper
-  is only 1.5:1 – use it for icons/stars only, never for words. Text on `#4f5057` is white; amber on grey is 4.75:1 (`--green-on-dark`).
-  Light text on the dark sections: ≥ .82 opacity; footer text `#cbccd0`.
+- Light text on the dark sections: ≥ .82 opacity; footer text `#cbccd0`.
 - **Logo:** inline SVG (traced from the owner's PDF), white on the grey navbar and footer. Don't redraw it.
 - **Favicon:** only the A square of the logo.
 - **Fonts:** Inter Tight (UI/headings, light weight) + Instrument Serif italic for highlighted words.
@@ -61,7 +65,7 @@ docs/                    PR screenshots (not deployed)
 ## Contact details (real – keep exactly)
 
 - AREA Galabau · Armin Besirevic
-- Königin-Katharina-Straße, Ravensburg (house number + postcode **still missing** – ask owner)
+- **Franz-Liszt-Weg 1, 88214 Ravensburg** (owner, 2026-12-13; before: Königin-Katharina-Straße, 88213). Same address in the Google profile.
 - **info@area-galabau.de** (IONOS Mail Basic, since 2026-11-29; IMAP imap.ionos.de:993 SSL, SMTP smtp.ionos.de:587 TLS). The old
   area.galabau@gmail.com is no longer shown on the site.
 - 0176 20785893 → `tel:+4917620785893`, WhatsApp `https://wa.me/4917620785893`
@@ -126,6 +130,19 @@ Replaced the scroll-scrubbed film + pencil drawing (tools/film.py, img/film – 
   note (§ 5b UWG) in a labelled expandable. `color-scheme: only light` so phones don't auto-darken the site.
 - Page height on a phone: 18 900 px (old live site) → 6 700 px.
 
+## Leistungen as A-R-E-A + service strip (branch `leistungen-area`, 2026-12-12)
+
+Idea taken from schuckert-bau.de (letters of the name as the service menu), made our own: four buttons styled like the
+logo squares – **A**ußenanlagen (Pflaster & Terrassen), **R**asen & Garten, **E**rde & Einfriedung (Erdarbeiten & Zaun),
+**A**rmin (contact person). Each has keywords that swap the photo (only real job photos from `PROJ`; Armin = work-clip still)
+and a CTA that ticks the matching services in the inquiry form. Data = `AREA` in index.html; `SVC` stays for the form.
+Shown as a **sticky letter column + stacking cards** (`.area-stack`, like schuckert-bau.de's S-T-A-R-K): the letters are the logo's own strokes without their squares (`GLY` in index.html, header-logo coordinates, stroke 28); while a card scrolls in, its letter's square draws itself around it (SVG `rect` with `pathLength=1`, `--p` 0→1), so after the last card the column reads as the full AREA logo. Tapping a letter scrolls to its card. Cards are `position:sticky` and stack (alternating grey/paper). Phone: the column becomes a sticky row of 4 letters above the cards. Reduced motion: squares fully drawn. Sticky tops sit below the header (68/60px). The Armin card's portrait work-clip still uses `img.portrait` (crop from the top, 5:4 on phones) so his face is visible.
+- **Footer logo draws itself once** (`#footDraw`, `.fd-*` in site.css): when it comes into view, a stroke overlay draws the letters, then the four squares, then fades into the real filled logo. Off with reduced motion.
+- **Ablauf timeline** (2026-12-13): the five step numbers sit on one vertical line (`.st-rail`, a `<span>` added by JS into `#steps` – not a div, the grid rows use `div.step:nth-of-type`). The line fills as you scroll and each step's number turns light when reached (`.step.on`).
+- **Über uns with Armin's portrait** (2026-12-13, idea: schuckert-bau.de "Über mich"): `img/armin.jpg` (owner's photo, 4:5 crop) → `armin.webp` 1200 / `armin-c.webp` 760; name caption on the photo, the existing text + checks, a signed line, stats below. Their career timeline isn't copied: it needs Armin's real Werdegang (years, stations) – ask him.
+- **Graph paper + self-drawing sketches** (2026-12-13, `js/paper.js`, on index/galerie/faq): the page background is squared drawing paper (`body` background, 24px/120px grid, `background-attachment:fixed`), and a fixed SVG layer (`.paper-bg`, behind `.stack`, which is now transparent) holds garden-design sketches (terrace plan, tree, stair section, layer build-up without thicknesses, stepping-stone path, north arrow). Each stroke draws as the page scrolls (`--P` = scroll progress, per stroke `--a` start / `--d` duration). Colours: `--grid`, `--grid-major`, `--sketch`. Positions/timing = `PLACE` (wide / narrow), drawings = `DRAW`. Footer and main are `z-index:1` above it. Reduced motion: drawings shown complete.
+`.ticker`: scrolling service strip right under the hero (static with reduced motion).
+
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`
 
 Above the FAQ. Two sources, merged in one swipeable rail:
@@ -187,7 +204,8 @@ when a page loads. Keep it true:
 - **Impressum / Datenschutz**: pages exist; fill the yellow gaps (address, Rechtsform, USt-IdNr., Kammer/Meister) and remove `noindex`.
 - Confirm the Carrd-sourced facts listed above.
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
-- Google Search Console for area-galabau.de (Domain property, TXT record at IONOS) with the business Google account; submit sitemap.xml.
-- Google Business Profile: website → https://area-galabau.de; add the info@ Google account as second owner (Armin must invite).
+- ~~Google Search Console~~ done 2026-12-13: Domain property `area-galabau.de` in area.galabau@gmail.com, verified via TXT `google-site-verification=DCT8sm-…` at IONOS (keep that record!), sitemap submitted, homepage indexing requested.
+- Google Business Profile (verified, in area.galabau@gmail.com; 7 reviews, Instagram instagram.com/area_galabau): website https://area-galabau.de (approved 2026-12-13); unverified duplicate entry removed 2026-12-13. Google profiles have no e-mail field. info@area-galabau.de is NOT usable as a normal Google account: it belongs to a half-finished Google Workspace sign-up (redirects to the Workspace checkout) – don't buy Workspace, mail stays at IONOS.
+- Address changed to Franz-Liszt-Weg 1, 88214 Ravensburg (2026-12-13): updated on the site (contact, footers, JSON-LD, Impressum, Datenschutz) and in the Google profile (pending Google review; Google may ask for re-verification).
 - Owner: set `SMTP_PASS` in Vercel (Production) and redeploy, then send a test inquiry.
 - Owner: sign the IONOS AV contract (Datenschutz has a yellow note until then).

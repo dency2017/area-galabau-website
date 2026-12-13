@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#4f5057">
 <meta name="color-scheme" content="only light">
 <meta name="description" content="Meisterbetrieb für Garten- und Landschaftsbau in Ravensburg, Friedrichshafen, Weingarten und am Bodensee. Pflaster, Terrassen, Zäune, Rollrasen. Kostenlose Besichtigung, Festpreis-Garantie.">
-<link rel="stylesheet" href="css/reviews.css?v=1112a">
+<link rel="stylesheet" href="css/reviews.css?v=1312c">
 <!-- Link previews (WhatsApp, Facebook …) + business data for Google. TODO: add the full address (house number + postcode) once Armin confirms it. -->
 <link rel="canonical" href="https://area-galabau.de/">
 <meta property="og:type" content="website">
@@ -42,7 +42,8 @@
  "email": "info@area-galabau.de",
  "address": {
   "@type": "PostalAddress",
-  "streetAddress": "Königin-Katharina-Straße",
+  "streetAddress": "Franz-Liszt-Weg 1",
+  "postalCode": "88214",
   "addressLocality": "Ravensburg",
   "addressRegion": "Baden-Württemberg",
   "addressCountry": "DE"
@@ -162,7 +163,7 @@
 </script>
 <link rel="preload" href="fonts/inter-tight-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=2911b">
-<link rel="stylesheet" href="css/site.css?v=1112a">
+<link rel="stylesheet" href="css/site.css?v=1312c">
 </head>
 <body>
 
@@ -212,6 +213,11 @@
   </div>
 
   <div class="stack">
+    <!-- scrolling service strip (doubled content for a seamless loop; static for reduced motion) -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-in">
+      <span>Pflasterarbeiten</span><span>Terrassenbau</span><span>Gartengestaltung</span><span>Rollrasen</span><span>Zaunbau</span><span>Erdarbeiten</span><span>Ravensburg &amp; Bodensee</span>
+      <span>Pflasterarbeiten</span><span>Terrassenbau</span><span>Gartengestaltung</span><span>Rollrasen</span><span>Zaunbau</span><span>Erdarbeiten</span><span>Ravensburg &amp; Bodensee</span>
+    </div></div>
     <!-- 01b A JOB IN DETAIL: one real photo + the steps in short (TODO Armin: stone type, m², town, duration – asked in ?pruefen) -->
     <section id="projekte" aria-labelledby="psH">
       <div class="wrap ein">
@@ -241,8 +247,13 @@
           <div><div class="num"><b>02</b> Leistungen</div><h2>Alles für Ihren <em>Außenbereich.</em></h2></div>
           <p class="lead">Von den Erdarbeiten bis zum letzten Rasenstück – alles aus einer Hand, mit Festpreis-Garantie.</p>
         </div>
-        <div class="svc" id="svc"></div>
-      </div>
+        <div class="area-stack" id="areaMenu">
+          <aside class="as-col" aria-label="Leistungen nach Buchstaben">
+            <div class="as-letters" id="asLetters"></div>
+            <div class="as-hint">Buchstaben antippen</div>
+          </aside>
+          <div class="as-cards" id="asCards"></div>
+        </div>
     </section>
 
     <!-- 03 PROCESS -->
@@ -269,17 +280,22 @@
 
     <!-- 04 ABOUT -->
     <section id="ueber">
-      <div class="wrap about">
-        <div class="reveal">
+      <div class="wrap about about-me">
+        <figure class="me-ph reveal">
+          <img src="img/armin-c.webp" srcset="img/armin-c.webp 760w, img/armin.webp 1200w" sizes="(max-width:900px) 92vw, 520px" width="760" height="950" loading="lazy" decoding="async" alt="Armin Besirevic setzt Palisaden aus Betonstein auf einer Baustelle">
+          <figcaption><b>Armin Besirevic</b>Inhaber · Ihr Ansprechpartner</figcaption>
+        </figure>
+        <div class="me-txt reveal">
           <div class="num"><b>04</b> Über uns</div>
           <h2>Handwerk aus der <em>Region.</em></h2>
-          <p class="lead" style="margin-top:22px">Seit 2012 gestalten wir Außenanlagen in Oberschwaben und am Bodensee – schön, architektonisch stimmig und gebaut, um Jahrzehnte zu halten. Ein Team, das die Präzision eines Ingenieurbüros mit der Geduld von Gartenkünstlern verbindet.</p>
+          <p class="lead">Seit 2012 gestalten wir Außenanlagen in Oberschwaben und am Bodensee – schön, architektonisch stimmig und gebaut, um Jahrzehnte zu halten. Ein Team, das die Präzision eines Ingenieurbüros mit der Geduld von Gartenkünstlern verbindet.</p>
           <ul class="checks">
             <li>Kostenlose Besichtigung vor Ort</li>
             <li>Festpreis-Garantie – keine versteckten Kosten</li>
             <li>Antwort innerhalb von 24 Stunden</li>
             <li>Zuverlässig, pünktlich, sauber und transparent</li>
           </ul>
+          <p class="me-sign">Von der ersten Besichtigung bis zur Übergabe auf der Baustelle dabei – <span>Armin Besirevic</span></p>
         </div>
         <div class="stats reveal">
           <div class="stat"><b data-count="2012" data-plain="1">2012</b><span>Meisterbetrieb seit</span></div>
@@ -312,7 +328,7 @@
           <div class="info" style="margin-top:22px">
             <a href="tel:+4917620785893"><span class="k">Telefon</span><span class="v">0176 20785893</span></a>
             <a href="mailto:info@area-galabau.de"><span class="k">E-Mail</span><span class="v">info@area-galabau.de</span></a>
-            <div class="row"><span class="k">Adresse</span><span class="v">Königin-Katharina-Straße<br>Ravensburg</span></div>
+            <div class="row"><span class="k">Adresse</span><span class="v">Franz-Liszt-Weg 1<br>88214 Ravensburg</span></div>
             <div class="row"><span class="k">Ansprechpartner</span><span class="v">Armin Besirevic</span></div>
           </div>
           <a class="faq-link" href="faq.html"><span><b>Gut zu wissen</b>Kosten der Besichtigung, Festpreis, Einsatzorte …</span><i>→</i></a>
@@ -360,7 +376,7 @@
           </div>
 
           <div class="fstep done" data-s="3">
-            <div class="big"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#23241f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="big"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <h3 id="doneH">Danke – Ihre Anfrage ist angekommen.</h3>
             <p id="doneP" style="color:var(--ink-2);font-size:15px">Wir melden uns so schnell wie möglich bei Ihnen. Ihre Angaben im Überblick:</p>
             <div class="sum" id="sum"></div>
@@ -388,11 +404,11 @@
       <div class="wrap">
         <div class="foot-big">Ihr Garten.<br><em>Unser Handwerk.</em></div>
         <div class="foot-top">
-          <a class="wordmark reveal" href="#top" aria-label="AREA Galabau – nach oben"><svg class="brand foot-logo" role="img" aria-label="AREA Galabau" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2620 871"><path fill="#fff" fill-rule="evenodd" d="M2063,347 2066,344 2350,344 2354,346 2563,555 2560,558 2067,558 2063,555ZM58,555 267,345 554,344 558,347 558,554 554,558 61,558ZM716,346 720,343 908,344 915,352 1033,553 1033,556 1031,558 718,557 716,555ZM2063,60 2067,58 2318,309 2321,315 2065,316 2063,313ZM556,58 558,60 557,315 301,316 299,314 553,59ZM2087,35 2581,34 2586,37 2586,532 2584,535 2086,38ZM1392,35 1909,34 1913,37 1913,555 1910,558 1393,558 1390,555 1390,347 1392,344 1683,343 1685,341 1685,317 1683,315 1393,315 1390,312 1390,37ZM1059,34 1234,34 1239,38 1239,555 1235,558 1070,557 1064,551 943,345 947,342 1054,342 1056,339 1055,38ZM716,36 718,34 1027,35 1029,38 1029,313 1023,315 887,316 718,315 716,313ZM534,35 534,39 37,535 34,527 35,37 39,34ZM8,7 6,16 7,584 11,586 584,585 586,583 586,9 584,7ZM2614,8 2610,6 2036,7 2034,9 2035,585 2613,585ZM1361,8 1362,584 1560,585 1940,583 1940,8 1649,6 1364,6ZM689,6 688,583 1265,584 1267,581 1267,9 1265,7 1257,6Z"/><path fill="#fff" fill-opacity=".62" fill-rule="evenodd" d="M1616,808 1619,805 1624,804 1673,805 1676,808 1675,845 1672,847 1618,846 1616,843ZM352,853 353,860 356,863 361,864 429,864 437,862 440,853 440,806 438,799 435,797 385,797 380,802 380,808 385,813 417,813 422,816 423,842 420,846 359,847ZM1319,761 1324,763 1344,813 1342,817 1301,817 1298,815 1299,808ZM1964,760 1968,762 1988,813 1986,817 1944,817 1942,815 1944,806ZM705,760 709,765 728,813 726,817 684,817 682,815 683,808 699,769ZM1651,751 1653,754 1652,786 1648,788 1618,787 1616,784 1617,754 1620,752ZM2243,737 2238,745 2238,818 2243,861 2251,864 2333,864 2340,862 2343,858 2342,738 2333,736 2327,742 2326,844 2322,847 2262,847 2258,843 2258,746 2253,737ZM1960,736 1952,742 1906,846 1903,854 1903,860 1909,865 1915,865 1920,862 1931,837 1937,832 1992,832 1998,836 2009,861 2014,865 2021,865 2026,861 2027,857 2025,849 1980,746 1974,738 1969,736ZM1312,738 1306,745 1259,853 1259,861 1265,865 1273,864 1277,860 1287,837 1293,832 1349,832 1355,838 1365,861 1370,865 1379,864 1382,861 1382,852 1334,743 1325,736 1316,736ZM985,737 980,744 980,856 982,861 990,864 1051,864 1058,862 1060,860 1060,854 1054,849 1005,849 1000,845 1000,745 995,737ZM700,736 692,742 643,853 643,860 649,865 659,863 671,837 677,832 732,832 738,836 749,861 754,865 760,865 766,861 766,852 722,751 714,738 709,736ZM1600,737 1596,745 1596,855 1598,861 1606,864 1689,865 1692,863 1694,859 1692,792 1690,789 1678,788 1672,785 1670,737 1665,734 1605,734ZM315,814 318,816 325,816 330,810 330,757 332,753 434,752 439,750 441,747 440,737 434,734 322,734 317,736 314,740 313,747 313,807Z"/></svg></a>
+          <a class="wordmark reveal foot-draw" id="footDraw" href="#top" aria-label="AREA Galabau – nach oben"><svg class="brand foot-logo" role="img" aria-label="AREA Galabau" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2620 871"><path fill="#fff" fill-rule="evenodd" d="M2063,347 2066,344 2350,344 2354,346 2563,555 2560,558 2067,558 2063,555ZM58,555 267,345 554,344 558,347 558,554 554,558 61,558ZM716,346 720,343 908,344 915,352 1033,553 1033,556 1031,558 718,557 716,555ZM2063,60 2067,58 2318,309 2321,315 2065,316 2063,313ZM556,58 558,60 557,315 301,316 299,314 553,59ZM2087,35 2581,34 2586,37 2586,532 2584,535 2086,38ZM1392,35 1909,34 1913,37 1913,555 1910,558 1393,558 1390,555 1390,347 1392,344 1683,343 1685,341 1685,317 1683,315 1393,315 1390,312 1390,37ZM1059,34 1234,34 1239,38 1239,555 1235,558 1070,557 1064,551 943,345 947,342 1054,342 1056,339 1055,38ZM716,36 718,34 1027,35 1029,38 1029,313 1023,315 887,316 718,315 716,313ZM534,35 534,39 37,535 34,527 35,37 39,34ZM8,7 6,16 7,584 11,586 584,585 586,583 586,9 584,7ZM2614,8 2610,6 2036,7 2034,9 2035,585 2613,585ZM1361,8 1362,584 1560,585 1940,583 1940,8 1649,6 1364,6ZM689,6 688,583 1265,584 1267,581 1267,9 1265,7 1257,6Z"/><path fill="#fff" fill-opacity=".62" fill-rule="evenodd" d="M1616,808 1619,805 1624,804 1673,805 1676,808 1675,845 1672,847 1618,846 1616,843ZM352,853 353,860 356,863 361,864 429,864 437,862 440,853 440,806 438,799 435,797 385,797 380,802 380,808 385,813 417,813 422,816 423,842 420,846 359,847ZM1319,761 1324,763 1344,813 1342,817 1301,817 1298,815 1299,808ZM1964,760 1968,762 1988,813 1986,817 1944,817 1942,815 1944,806ZM705,760 709,765 728,813 726,817 684,817 682,815 683,808 699,769ZM1651,751 1653,754 1652,786 1648,788 1618,787 1616,784 1617,754 1620,752ZM2243,737 2238,745 2238,818 2243,861 2251,864 2333,864 2340,862 2343,858 2342,738 2333,736 2327,742 2326,844 2322,847 2262,847 2258,843 2258,746 2253,737ZM1960,736 1952,742 1906,846 1903,854 1903,860 1909,865 1915,865 1920,862 1931,837 1937,832 1992,832 1998,836 2009,861 2014,865 2021,865 2026,861 2027,857 2025,849 1980,746 1974,738 1969,736ZM1312,738 1306,745 1259,853 1259,861 1265,865 1273,864 1277,860 1287,837 1293,832 1349,832 1355,838 1365,861 1370,865 1379,864 1382,861 1382,852 1334,743 1325,736 1316,736ZM985,737 980,744 980,856 982,861 990,864 1051,864 1058,862 1060,860 1060,854 1054,849 1005,849 1000,845 1000,745 995,737ZM700,736 692,742 643,853 643,860 649,865 659,863 671,837 677,832 732,832 738,836 749,861 754,865 760,865 766,861 766,852 722,751 714,738 709,736ZM1600,737 1596,745 1596,855 1598,861 1606,864 1689,865 1692,863 1694,859 1692,792 1690,789 1678,788 1672,785 1670,737 1665,734 1605,734ZM315,814 318,816 325,816 330,810 330,757 332,753 434,752 439,750 441,747 440,737 434,734 322,734 317,736 314,740 313,747 313,807Z"/></svg></a>
           <div class="card-info">
             <div class="who"><span>Ihr Ansprechpartner</span><b>Armin Besirevic</b></div>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Königin-Katharina-Straße, Ravensburg</li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Franz-Liszt-Weg 1, 88214 Ravensburg</li>
               <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1Zm-1 3.7 10 6.2 10-6.2V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8.7Z"/></svg><a href="mailto:info@area-galabau.de">info@area-galabau.de</a></li>
               <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg><a href="tel:+4917620785893">0176 20785893</a></li>
             </ul>
@@ -471,9 +487,76 @@ const SVC=[
   {k:'erde',t:'Erdarbeiten',d:'Aushub, Planierung und Unterbau als solide Grundlage für jedes Projekt.',c:['Aushub','Planierung','Unterbau']},
   {k:'rasen',t:'Rollrasen',d:'Sofort grün: fachgerecht vorbereitet und verlegt.',c:['Bodenvorbereitung','Verlegung']},
 ];
-$('#svc').innerHTML=SVC.map(s=>`<article class="sv reveal${s.f?' feat':''}"><svg class="ico" viewBox="0 0 52 52">${ICON[s.k]}</svg><a class="go" href="#kontakt" aria-label="${s.t} anfragen" data-svc="${s.t}">→</a><h3>${s.t}</h3><p>${s.d}</p><div class="chips">${s.c.map(c=>`<span>${c}</span>`).join('')}</div></article>`).join('');
+/* AREA letter menu: A-R-E-A, each letter a field of work; keywords swap the photo (real job photos only) */
+const AREA=[
+  {l:'A',n:'Außenanlagen',t:'Pflaster & Terrassen',d:'Einfahrten, Höfe, Wege und Terrassen – in Naturstein oder Beton, auf tragfähigem Unterbau.',svc:['Pflasterarbeiten','Terrassenbau'],
+   k:[['Terrassen','p1','Großformat-Terrasse mit Stufen'],['Einfahrten & Höfe','p10','Hofpflaster am Bauernhaus'],['Naturstein','p2','Naturstein-Blockstufen'],['Wege','p5','Trittplatten im Kiesweg'],['Beton','p8','Betonpflaster mit Sichtbetonstelen']]},
+  {l:'R',n:'Rasen & Garten',t:'Rasen & Gartengestaltung',d:'Rollrasen, Beete, Kies und saubere Kanten – auf Wunsch besonders pflegeleicht.',svc:['Rollrasen','Gartengestaltung'],
+   k:[['Rollrasen','p6','Rollrasen & Terrassenzugang'],['Rasenkanten','p4','Rasenkante mit Kiesbeet'],['Hochbeete','hero','Sichtschutzzaun, Hochbeete & Terrasse'],['Kies & Rasen','p3','Rasen, Terrasse & Kiesstreifen']]},
+  {l:'E',n:'Erde & Einfriedung',t:'Erdarbeiten & Zaunbau',d:'Aushub, Planierung und Unterbau als solide Grundlage – dazu Sichtschutz und klare Grundstücksgrenzen.',svc:['Erdarbeiten','Zaunbau'],
+   k:[['Unterbau','p9','Unterbau & Natursteinmauer'],['Mauern','p9','Unterbau & Natursteinmauer'],['Sichtschutz','hero','Sichtschutzzaun, Hochbeete & Terrasse']]},
+  {l:'A',n:'Armin',t:'Ihr Ansprechpartner',d:'Armin Besirevic – ein Ansprechpartner von der Besichtigung bis zur Übergabe. Kein Weiterreichen, kurze Wege.',svc:[],
+   k:[['Bei der Arbeit','ablauf/umsetzung','Unterbau verdichten mit der Rüttelplatte'],['Anrufen','tel',''],['WhatsApp','wa','']]},
+];
+/* Letters traced from the logo (header SVG coordinates, line weight 28): the letter strokes alone,
+   plus its square drawn as a separate line that traces itself around the letter while the card scrolls in.
+   After the last card the column reads as the complete AREA logo. */
+const GLY=[
+  {x:6,   l:[[20,572,572,20],[286,330,572,330],[572,20,572,572]]},
+  {x:688, l:[[702,20,702,572],[702,20,1042,20],[1042,20,1042,330],[702,330,1042,330],[931,330,1056,572]]},
+  {x:1361,l:[[1375,20,1375,572],[1375,20,1926,20],[1375,572,1926,572],[1375,330,1686,330]]},
+  {x:2034,l:[[2048,20,2048,572],[2048,20,2600,572],[2048,330,2338,330]]}];
+const glyph=(i,cls='')=>{const g=GLY[i];return `<svg class="gly ${cls}" viewBox="${g.x-8} -2 596 596" aria-hidden="true"><g fill="none" stroke-width="28" stroke-linecap="square"><g class="gl">${g.l.map(v=>`<line x1="${v[0]}" y1="${v[1]}" x2="${v[2]}" y2="${v[3]}"/>`).join('')}</g><rect class="gs" x="${g.x+14}" y="20" width="552" height="552" pathLength="1"/></g></svg>`};
+const imgUrl=src=>src.startsWith('ablauf/')?`img/${src}.webp`:`img/${src}-c.webp`;
+$('#asLetters').innerHTML=AREA.map((a,i)=>`<button class="as-l" data-i="${i}" aria-label="${a.l} – ${a.n}">${glyph(i)}<span class="as-lab">${a.n}</span></button>`).join('');
+$('#asCards').innerHTML=AREA.map((a,i)=>`<i class="as-mark" aria-hidden="true"></i><article class="as-card${i%2?'':' dark'}" id="asCard${i}" style="--i:${i}">
+  <figure class="am-ph"><img src="${imgUrl(a.k[0][1])}"${a.k[0][1].startsWith('ablauf/')?' class="portrait"':''} alt="${a.k[0][2]}" loading="lazy" decoding="async"><figcaption>${a.k[0][2]}</figcaption></figure>
+  <div class="am-txt"><div class="as-head">${glyph(i,'big')}<div><div class="am-n">${a.n}</div><h3>${a.t}</h3></div></div><p>${a.d}</p>
+    <div class="am-keys">${a.k.map((k,j)=>k[1]==='tel'?`<a class="am-k" href="tel:+4917620785893">📞 0176 20785893</a>`:k[1]==='wa'?`<a class="am-k" href="https://wa.me/4917620785893" target="_blank" rel="noopener">WhatsApp</a>`:`<button class="am-k" aria-pressed="${j?'false':'true'}" data-j="${j}">${k[0]}</button>`).join('')}</div>
+    <a class="btn am-cta" href="#kontakt" data-svc="${a.svc.join('|')}">${i===3?'Armin kontaktieren':a.t+' anfragen'} <span class="arr">→</span></a></div></article>`).join('')+'<i class="as-end" aria-hidden="true"></i>';
+// keywords swap the photo of their own card
+$$('.as-card').forEach((c,i)=>{const img=c.querySelector('img'),cap=c.querySelector('figcaption');
+  c.querySelectorAll('.am-k[data-j]').forEach(b=>{const go=()=>{const k=AREA[i].k[+b.dataset.j];const url=imgUrl(k[1]);
+      c.querySelectorAll('.am-k[data-j]').forEach(x=>x.setAttribute('aria-pressed',x===b));cap.textContent=k[2];
+      img.classList.toggle('portrait',k[1].startsWith('ablauf/'));if(img.getAttribute('src')===url)return;img.classList.add('fade');const im=new Image();im.onload=()=>{img.src=url;img.alt=k[2];img.classList.remove('fade')};im.src=url};
+    b.addEventListener('click',go);b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)go()})})});
+$$('.am-cta').forEach(a=>a.addEventListener('click',()=>(a.dataset.svc||'').split('|').filter(Boolean).forEach(v=>{const c=$(`#svcOpts input[value="${v}"]`);if(c)c.checked=true})));
+// scroll: each card's arrival draws its letter's square; the column marks the current letter
+const asMarks=$$('.as-mark'),asCards=$$('.as-card'),asBtns=$$('.as-l');
+const stickTop=i=>parseFloat(getComputedStyle(asCards[i]).top)||0;
+function asUpdate(){
+  const vh=innerHeight;let cur=0;
+  asMarks.forEach((m,i)=>{
+    const top=m.getBoundingClientRect().top, st=stickTop(i), from=vh*.92;
+    const p=reduce?1:clamp((from-top)/(from-st));
+    asBtns[i].style.setProperty('--p',p.toFixed(3));
+    asBtns[i].classList.toggle('done',p>=.999);
+    if(p>.55)cur=i;
+  });
+  asBtns.forEach((b,i)=>b.classList.toggle('cur',i===cur));
+}
+asBtns.forEach((b,i)=>b.addEventListener('click',()=>{const y=asMarks[i].getBoundingClientRect().top+scrollY-stickTop(i)+2;scrollTo({top:y,behavior:reduce?'auto':'smooth'})}));
+/* footer: the AREA logo draws itself once (letters, then squares), then settles into the real logo */
+(()=>{const w=$('#footDraw');if(!w||reduce)return;
+  const ov=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  ov.setAttribute('viewBox','0 0 2620 871');ov.setAttribute('class','fd-ov');ov.setAttribute('preserveAspectRatio','xMinYMin meet');ov.setAttribute('aria-hidden','true');
+  ov.innerHTML='<g fill="none" stroke="#fff" stroke-width="28" stroke-linecap="square">'+GLY.map((g,i)=>g.l.map(v=>`<line pathLength="1" style="--d:${i*.12}s" x1="${v[0]}" y1="${v[1]}" x2="${v[2]}" y2="${v[3]}"/>`).join('')+`<rect class="fd-sq" pathLength="1" style="--d:${.75+i*.18}s" x="${g.x+14}" y="20" width="552" height="552"/>`).join('')+'</g>';
+  w.appendChild(ov);w.classList.add('fd-ready');
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();w.classList.add('fd-go');setTimeout(()=>w.classList.add('fd-done'),3200)}},{threshold:.6});
+  io.observe(w)})();
+/* Ablauf: a line runs through the step numbers and fills as you scroll; reached steps light up */
+(()=>{const host=$('#steps');if(!host)return;const st=$$('#steps .step');
+  const rail=document.createElement('span');rail.className='st-rail';rail.setAttribute('aria-hidden','true');rail.innerHTML='<i></i>';host.prepend(rail);
+  let x=0,t0=0,t1=0;const cy=e=>{const cs=getComputedStyle(e,'::before');return e.offsetTop+parseFloat(cs.top)+parseFloat(cs.height)/2};
+  function lay(){const cs=getComputedStyle(st[0],'::before');x=st[0].offsetLeft+parseFloat(cs.left)+parseFloat(cs.width)/2;t0=cy(st[0]);t1=cy(st[st.length-1]);
+    rail.style.cssText=`left:${x-1}px;top:${t0}px;height:${t1-t0}px`;upd()}
+  function upd(){const y=innerHeight*.6-host.getBoundingClientRect().top;
+    const f=reduce?1:clamp((y-t0)/(t1-t0));rail.style.setProperty('--f',f.toFixed(4));
+    st.forEach(e=>e.classList.toggle('on',reduce||cy(e)<=y+2))}
+  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',lay);addEventListener('load',lay);
+  if(window.ResizeObserver)new ResizeObserver(lay).observe(host);lay()})();
+addEventListener('scroll',()=>requestAnimationFrame(asUpdate),{passive:true});addEventListener('resize',asUpdate);asUpdate();
 $('#svcOpts').innerHTML=SVC.map(s=>`<label class="opt"><input type="checkbox" name="svc" value="${s.t}"><span>${s.t}</span></label>`).join('')+`<label class="opt"><input type="checkbox" name="svc" value="Sonstiges"><span>Sonstiges</span></label>`;
-$$('.sv .go').forEach(a=>a.addEventListener('click',()=>{const i=$(`#svcOpts input[value="${a.dataset.svc}"]`);if(i)i.checked=true}));
 
 /* ---------- reveal on scroll + counters ---------- */
 const io=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
@@ -530,7 +613,8 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   }
   show(si+1);form.scrollIntoView({behavior:'smooth',block:'nearest'})});
 </script>
-<script>/* owner review mode: ?pruefen (also ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin) → js/review.js */if(/[?&](pr(ue|ü|u)f(en|ung)|armin)(=|&|$)/.test(decodeURIComponent(location.search).toLowerCase())){const s=document.createElement('script');s.src='js/review.js?v=9';document.head.appendChild(s)}</script>
-<script src="js/reviews.js?v=1112a" defer></script>
+<script>/* owner review mode: ?pruefen (also ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin) → js/review.js */if(/[?&](pr(ue|ü|u)f(en|ung)|armin)(=|&|$)/.test(decodeURIComponent(location.search).toLowerCase())){const s=document.createElement('script');s.src='js/review.js?v=12';document.head.appendChild(s)}</script>
+<script src="js/reviews.js?v=1312c" defer></script>
+<script src="js/paper.js?v=1312c" defer></script>
 </body>
 </html>

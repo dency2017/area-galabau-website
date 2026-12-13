@@ -46,7 +46,7 @@
         </div>
       </div>
       <div class="rv-done" id="rvDone">
-        <div class="big"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#4f5057" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="big"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h3>Vielen Dank für Ihre Bewertung!</h3>
         <p>Wir veröffentlichen sie nach kurzer Prüfung hier auf der Website.</p>
         <p style="margin-top:14px;color:var(--ink)"><b style="font-weight:500">Möchten Sie sie auch auf Google teilen?</b> Ihr Text wird kopiert – auf Google einfach einfügen und senden. Das hilft uns sehr.</p>
