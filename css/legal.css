@@ -1,5 +1,5 @@
 /* Impressum + Datenschutz */
-:root{--paper:#F1EEE6;--paper-2:#FAF8F3;--ink:#1F211C;--ink-2:#55584F;--line:#D9D4C7;--green:#26272b;--dark:#4f5057}
+:root{--paper:#F1EEE6;--paper-2:#FAF8F3;--ink:#1F211C;--ink-2:#55584F;--line:#D9D4C7;--green:#1e3a5f;--dark:#4f5057}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100svh;display:flex;flex-direction:column;font-family:"Inter Tight",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
