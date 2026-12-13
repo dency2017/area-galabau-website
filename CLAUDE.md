@@ -70,7 +70,7 @@ docs/                    PR screenshots (not deployed)
 - **info@area-galabau.de** (IONOS Mail Basic, since 2026-11-29; IMAP imap.ionos.de:993 SSL, SMTP smtp.ionos.de:587 TLS). The old
   area.galabau@gmail.com is no longer shown on the site.
 - 0176 20785893 → `tel:+4917620785893`, WhatsApp `https://wa.me/4917620785893`
-- Opening hours, "Meisterbetrieb seit 2012", "300+ Projekte", "Festpreis-Garantie", "24 h", "kostenlose Besichtigung" come from the Carrd page – **not yet confirmed** by the owner.
+- **Questionnaire answers (Armin, 2026-12-13):** 60 projects (not 300+) → "60+"; **no Festpreis-Garantie** (removed everywhere; step 03 is now "Angebot"); 24 h reply, free visit, opening hours Mo–Fr 8–18 / Sa 9–13 confirmed; review-authenticity note confirmed; **Meister / "seit 2012" not confirmed → removed** (stat now "0 € Besichtigung"); USt-IdNr. DE365292700; extra towns Lindau, Stockach, Biberach, Memmingen, Sonthofen; customers agreed to photos, **no town names on projects**; Über-uns text = his own words (personal "Ich"); he does **not** want the palisade photo in Über uns (now the work-clip still until he sends another); Instagram @area_galabau linked in footer + JSON-LD; colour grey, A-R-E-A ok; graph paper "ja und nein" (ask). Still open: Rechtsform, Kammer, Meister, Schlichtung, team size, career timeline, footprints. The ?pruefen items for these are now outdated.
   Safe wording for each is in the doc "AREA Galabau – text drafts for Armin" (https://claude.ai/artifact/XgzaGcunMtg2BNwFQdDx5b), plus the Über uns drafts and his open questions.
 - The Google rating in the hero strip and the Über uns figure (`[data-g-rating]`) is updated live by js/reviews.js; "5,0" in the HTML is only the fallback.
 
@@ -208,5 +208,5 @@ when a page loads. Keep it true:
 - ~~Google Search Console~~ done 2026-12-13: Domain property `area-galabau.de` in area.galabau@gmail.com, verified via TXT `google-site-verification=DCT8sm-…` at IONOS (keep that record!), sitemap submitted, homepage indexing requested.
 - Google Business Profile (verified, in area.galabau@gmail.com; 7 reviews, Instagram instagram.com/area_galabau): website https://area-galabau.de (approved 2026-12-13); unverified duplicate entry removed 2026-12-13. Google profiles have no e-mail field. info@area-galabau.de is NOT usable as a normal Google account: it belongs to a half-finished Google Workspace sign-up (redirects to the Workspace checkout) – don't buy Workspace, mail stays at IONOS.
 - Address changed to Franz-Liszt-Weg 1, 88214 Ravensburg (2026-12-13): updated on the site (contact, footers, JSON-LD, Impressum, Datenschutz) and in the Google profile (pending Google review; Google may ask for re-verification).
-- Owner: set `SMTP_PASS` in Vercel (Production) and redeploy, then send a test inquiry.
-- Owner: sign the IONOS AV contract (Datenschutz has a yellow note until then).
+- SMTP_PASS is set in Vercel; test inquiry returned ok 2026-12-13.
+- IONOS AVV is part of the IONOS AGB (contracts since 19.07.2022) – Datenschutz says so, nothing to sign.

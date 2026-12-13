@@ -693,5 +693,10 @@ body{background-color:var(--paper-2);
 main,.page-gal main,.page-faq main{position:relative;z-index:1}
 footer{position:relative;z-index:1}
 
+/* footer: Instagram link */
+.foot-social{margin:18px 0 0;font-size:14px}
+.foot-social a{color:#cbccd0;text-decoration:none;border-bottom:0}
+.foot-social a:hover{color:#fff}
+
 /* ---------- square corners everywhere (owner 2026-12-13): buttons, photos, cards, chips, dots – like the logo squares ---------- */
 *,*::before,*::after{border-radius:0!important}
