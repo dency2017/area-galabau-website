@@ -31,8 +31,8 @@ img/story/               job photos; only 3-d/3-m.webp is used (#einblick "Stein
 img/ablauf/umsetzung.mp4 work clip in #ablauf next to step 04 (from the owner's AREA.mp4: 6.6 s forward+backward loop, 640×800, ~350 KB, lazy-loaded)
 img/hero-video/          hero video hero-d.mp4 (16:9) / hero-m.mp4 (9:16) + posters (tools/hero_video.py)
 css/reviews.css, js/reviews.js reviews section; api/ = Vercel functions for it
-favicon.svg              the "A" square from the logo (white on #4f5057)
-apple-touch-icon.png     same, 180px
+favicon.svg              the "A" square from the logo (white on #4f5057, square corners)
+favicon.ico, favicon-48/96/192/512.png, apple-touch-icon.png  same as PNG/ICO (for Google's search-result icon: needs /favicon.ico + a ≥48px square icon linked on every page; JSON-LD logo = favicon-512.png)
 img/armin(.jpg|.webp|-c.webp) Armin's portrait in #ueber
 img/<name>.jpg           masters of the real photos (not loaded by the site, except og.jpg)
 img/<name>.webp          lightbox size (1600)       ┐ made from the .jpg masters
