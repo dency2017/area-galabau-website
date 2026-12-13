@@ -45,13 +45,15 @@ docs/                    PR screenshots (not deployed)
 
 ## Brand rules (from the owner)
 
-- **Colours:** `#ffbb3d` (amber – owner's choice 2026-11-29, replaced the earlier green `#a6ca4f`; the CSS variable is still called `--green`) for buttons, highlights, active states. `#4f5057` (grey) for navbar, dark sections, footer.
+- **Colours:** accent = **charcoal `#26272b`** with white text on the light paper, and **mist `#e3e4e7`** with charcoal text on the grey
+  surfaces (header, menu, `.dark` sections, footer, ticker, letter column, grey cards, mobile bar) – owner's choice 2026-12-13 on branch
+  `leistungen-area`, replacing amber `#ffbb3d` (which had replaced green `#a6ca4f`). The CSS variables keep their old names:
+  `--green` = accent, `--on-green` = text on it, `--green-on-dark` = light accent text on grey; the grey surfaces override them in one rule
+  at the end of site.css – add any new grey surface to that rule. `#4f5057` (grey) for navbar, dark sections, footer.
   Background paper `#F1EEE6` / `#FAF8F3`, ink `#1F211C`.
-- **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid amber background box** – never an underline.
+- **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid accent box** (charcoal, or mist on grey) – never an underline.
   The owner explicitly asked: no underlines anywhere.
-- **Text on amber is `--on-green` = `#45464c`** (5.6:1). White on amber is 1.7:1 – never use it. Amber as text on the light paper
-  is only 1.5:1 – use it for icons/stars only, never for words. Text on `#4f5057` is white; amber on grey is 4.75:1 (`--green-on-dark`).
-  Light text on the dark sections: ≥ .82 opacity; footer text `#cbccd0`.
+- Light text on the dark sections: ≥ .82 opacity; footer text `#cbccd0`.
 - **Logo:** inline SVG (traced from the owner's PDF), white on the grey navbar and footer. Don't redraw it.
 - **Favicon:** only the A square of the logo.
 - **Fonts:** Inter Tight (UI/headings, light weight) + Instrument Serif italic for highlighted words.

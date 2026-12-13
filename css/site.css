@@ -1,6 +1,6 @@
 :root{
   --paper:#F1EEE6; --paper-2:#FAF8F3; --ink:#1F211C; --ink-2:#55584F; --line:#D9D4C7;
-  --forest:#4f5057; --moss:#ffbb3d; --clay:#ffbb3d; --sun:#ffbb3d; --green:#ffbb3d; --green-d:#f2a81c; --dark:#4f5057; --on-green:#45464c; --green-on-dark:#ffbb3d; /* on-green / green-on-dark: same look, but ≥4.5:1 contrast for small text (WCAG AA) */
+  --forest:#4f5057; --moss:#26272b; --clay:#26272b; --sun:#26272b; --green:#26272b; --green-d:#3b3c42; --dark:#4f5057; --on-green:#fff; --green-on-dark:#d9dade; --mist:#e3e4e7; /* accent = charcoal #26272b on light, mist #e3e4e7 on the grey sections (owner 2026-12-13, replaced amber #ffbb3d). on-green / green-on-dark: same look, but ≥4.5:1 contrast for small text (WCAG AA) */
   --r:22px; --ease:cubic-bezier(.2,.7,.1,1);
   --sans:"Inter Tight",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
 }
@@ -169,12 +169,12 @@ h2{font-weight:300;font-size:clamp(38px,5.6vw,72px);line-height:1;letter-spacing
 .about{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
 .checks{list-style:none;margin-top:28px;display:grid;gap:12px}
 .checks li{display:flex;gap:12px;align-items:flex-start}
-.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='%2323241f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .stat{padding:26px;border-radius:var(--r);background:var(--paper)}
 .stat b{display:block;font-weight:300;font-size:clamp(44px,5vw,64px);letter-spacing:-.05em;line-height:1}
 .stat span{color:var(--ink-2);font-size:14.5px}
-.stat:nth-child(2){background:var(--green)}.stat:nth-child(2) span{color:#2f3a12}
+.stat:nth-child(2){background:var(--green);color:#fff}.stat:nth-child(2) span{color:rgba(255,255,255,.8)}
 .stat:nth-child(3){background:var(--dark);color:#fff}.stat:nth-child(3) span{color:rgba(255,255,255,.8)}
 
 /* reviews */
@@ -639,3 +639,6 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 .fd-done .foot-logo path{opacity:1}
 .fd-done .foot-logo path+path{opacity:1;transition-delay:.25s}
 .fd-done .fd-ov{opacity:0;transition:opacity .9s ease}
+
+/* on the grey surfaces the accent flips to light grey with charcoal text */
+.hdr,.mmenu,.dark,.sv.feat,footer,.ticker,.as-col,.as-card.dark,.mbar,.stat:nth-child(3){--green:var(--mist);--green-d:#fff;--on-green:#26272b;--sun:var(--mist);--moss:var(--mist);--clay:var(--mist)}
