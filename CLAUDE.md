@@ -18,6 +18,7 @@ faq.html                 FAQ page ("Gut zu wissen")
 img/logo-area.svg        owner's AREA / GALABAU logo (footer)
 galerie.html             gallery page: before/after slider, all project photos with filter tabs, lightbox
 css/site.css             all shared styles (was inline in index.html until 2026-12)
+js/paper.js              graph-paper sketch layer (all pages)
 js/gallery.js            before/after, photo cards (rail on index, grid on galerie.html), lightbox – shared
 impressum.html           Impressum (yellow .todo = missing info from Armin)
 datenschutz.html         Datenschutzerklärung (same)
@@ -139,6 +140,7 @@ Shown as a **sticky letter column + stacking cards** (`.area-stack`, like schuck
 - **Footer logo draws itself once** (`#footDraw`, `.fd-*` in site.css): when it comes into view, a stroke overlay draws the letters, then the four squares, then fades into the real filled logo. Off with reduced motion.
 - **Ablauf timeline** (2026-12-13): the five step numbers sit on one vertical line (`.st-rail`, a `<span>` added by JS into `#steps` – not a div, the grid rows use `div.step:nth-of-type`). The line fills as you scroll and each step's number turns light when reached (`.step.on`).
 - **Über uns with Armin's portrait** (2026-12-13, idea: schuckert-bau.de "Über mich"): `img/armin.jpg` (owner's photo, 4:5 crop) → `armin.webp` 1200 / `armin-c.webp` 760; name caption on the photo, the existing text + checks, a signed line, stats below. Their career timeline isn't copied: it needs Armin's real Werdegang (years, stations) – ask him.
+- **Graph paper + self-drawing sketches** (2026-12-13, `js/paper.js`, on index/galerie/faq): the page background is squared drawing paper (`body` background, 24px/120px grid, `background-attachment:fixed`), and a fixed SVG layer (`.paper-bg`, behind `.stack`, which is now transparent) holds garden-design sketches (terrace plan, tree, stair section, layer build-up without thicknesses, stepping-stone path, north arrow). Each stroke draws as the page scrolls (`--P` = scroll progress, per stroke `--a` start / `--d` duration). Colours: `--grid`, `--grid-major`, `--sketch`. Positions/timing = `PLACE` (wide / narrow), drawings = `DRAW`. Footer and main are `z-index:1` above it. Reduced motion: drawings shown complete.
 `.ticker`: scrolling service strip right under the hero (static with reduced motion).
 
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`

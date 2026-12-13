@@ -1,6 +1,6 @@
 :root{
   --paper:#F1EEE6; --paper-2:#FAF8F3; --ink:#1F211C; --ink-2:#55584F; --line:#D9D4C7;
-  --forest:#4f5057; --moss:#26272b; --clay:#26272b; --sun:#26272b; --green:#26272b; --green-d:#3b3c42; --dark:#4f5057; --on-green:#fff; --green-on-dark:#d9dade; --mist:#e3e4e7; /* accent = charcoal #26272b on light, mist #e3e4e7 on the grey sections (owner 2026-12-13, replaced amber #ffbb3d). on-green / green-on-dark: same look, but ≥4.5:1 contrast for small text (WCAG AA) */
+  --forest:#4f5057; --moss:#26272b; --clay:#26272b; --sun:#26272b; --green:#26272b; --green-d:#3b3c42; --dark:#4f5057; --on-green:#fff; --green-on-dark:#d9dade; --mist:#e3e4e7; --grid:rgba(38,39,43,.055); --grid-major:rgba(38,39,43,.085); --sketch:rgba(38,39,43,.2); /* accent = charcoal #26272b on light, mist #e3e4e7 on the grey sections (owner 2026-12-13, replaced amber #ffbb3d). on-green / green-on-dark: same look, but ≥4.5:1 contrast for small text (WCAG AA) */
   --r:22px; --ease:cubic-bezier(.2,.7,.1,1);
   --sans:"Inter Tight",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
 }
@@ -82,7 +82,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 .scene.on .real{opacity:1;filter:none;transform:none}
 
 /* ---------- sections below the hero ---------- */
-.stack{position:relative;z-index:5;background:var(--paper-2)}
+.stack{position:relative;z-index:5;background:transparent}
 section{padding:110px 0}
 .sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:48px}
 .num{font-size:13px;color:var(--ink-2);letter-spacing:.1em;display:flex;gap:12px;align-items:center}
@@ -677,3 +677,18 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 @media (max-width:980px){.about-me{grid-template-columns:1fr;gap:34px}.me-ph{max-width:520px}}
 @media (max-width:640px){.about-me{gap:24px}.me-ph{aspect-ratio:1/1;border-radius:20px;max-width:none}.me-ph img{object-position:50% 12%}
   .about-me .stats{grid-template-columns:repeat(4,1fr)}.me-sign span{font-size:24px}}
+
+/* ---------- graph paper + self-drawing sketches (js/paper.js) – fixed behind the content ---------- */
+body{background-color:var(--paper-2);
+  background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;background-attachment:fixed}
+.paper-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.paper-bg .sketch{width:100%;height:100%;display:block;overflow:visible}
+.sketch g>*{fill:none;stroke:var(--sketch);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:calc(1 - min(1, max(0, (var(--P,0) - var(--a)) / var(--d))))}
+.sketch .sk-t{fill:var(--sketch);stroke:none;font-family:var(--serif);font-style:italic;font-size:17px;
+  opacity:min(1, max(0, (var(--P,0) - var(--a)) / var(--d)))}
+@media (max-width:759px){body{background-size:96px 96px,96px 96px,24px 24px,24px 24px}.paper-bg{opacity:.75}}
+main,.page-gal main,.page-faq main{position:relative;z-index:1}
+footer{position:relative;z-index:1}
