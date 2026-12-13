@@ -636,8 +636,10 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 .fd-ready .foot-logo path{opacity:0;transition:opacity 1s ease}
 .fd-go .fd-ov line{transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1) var(--d);stroke-dashoffset:0}
 .fd-go .fd-ov rect{transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1) var(--d);stroke-dashoffset:0}
+.fd-ready .fd-gal path{transform:translateY(5px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .fd-done .foot-logo path{opacity:1}
-.fd-done .foot-logo path+path{opacity:1;transition-delay:.25s}
+/* GA·LA·BAU (business-card lettering) appears letter by letter once AREA is drawn */
+.fd-done .fd-gal path{opacity:1;transform:none;transition-delay:calc(.35s + var(--k)*.09s)}
 .fd-done .fd-ov{opacity:0;transition:opacity .9s ease}
 
 /* on the grey surfaces the accent flips to light grey with charcoal text */
@@ -692,3 +694,11 @@ body{background-color:var(--paper-2);
 @media (max-width:759px){body{background-size:96px 96px,96px 96px,24px 24px,24px 24px}.paper-bg{opacity:.75}}
 main,.page-gal main,.page-faq main{position:relative;z-index:1}
 footer{position:relative;z-index:1}
+
+/* footer: Instagram link */
+.foot-social{margin:18px 0 0;font-size:14px}
+.foot-social a{color:#cbccd0;text-decoration:none;border-bottom:0}
+.foot-social a:hover{color:#fff}
+
+/* ---------- square corners everywhere (owner 2026-12-13): buttons, photos, cards, chips, dots – like the logo squares ---------- */
+*,*::before,*::after{border-radius:0!important}

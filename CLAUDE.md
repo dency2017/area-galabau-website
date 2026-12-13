@@ -31,8 +31,8 @@ img/story/               job photos; only 3-d/3-m.webp is used (#einblick "Stein
 img/ablauf/umsetzung.mp4 work clip in #ablauf next to step 04 (from the owner's AREA.mp4: 6.6 s forward+backward loop, 640×800, ~350 KB, lazy-loaded)
 img/hero-video/          hero video hero-d.mp4 (16:9) / hero-m.mp4 (9:16) + posters (tools/hero_video.py)
 css/reviews.css, js/reviews.js reviews section; api/ = Vercel functions for it
-favicon.svg              the "A" square from the logo (white on #4f5057)
-apple-touch-icon.png     same, 180px
+favicon.svg              the "A" square from the logo (white on #4f5057, square corners)
+favicon.ico, favicon-48/96/192/512.png, apple-touch-icon.png  same as PNG/ICO (for Google's search-result icon: needs /favicon.ico + a ≥48px square icon linked on every page; JSON-LD logo = favicon-512.png)
 img/armin(.jpg|.webp|-c.webp) Armin's portrait in #ueber
 img/<name>.jpg           masters of the real photos (not loaded by the site, except og.jpg)
 img/<name>.webp          lightbox size (1600)       ┐ made from the .jpg masters
@@ -56,6 +56,7 @@ docs/                    PR screenshots (not deployed)
 - **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid accent box** (charcoal, or mist on grey) – never an underline.
   The owner explicitly asked: no underlines anywhere.
 - Light text on the dark sections: ≥ .82 opacity; footer text `#cbccd0`.
+- **Square corners everywhere** (owner 2026-12-13, branch `eckig`): one rule at the end of site.css / legal.css, `*,*::before,*::after{border-radius:0!important}` – buttons, photos, cards, chips, step numbers, dots. Don't add rounded corners.
 - **Logo:** inline SVG (traced from the owner's PDF), white on the grey navbar and footer. Don't redraw it.
 - **Favicon:** only the A square of the logo.
 - **Fonts:** Inter Tight (UI/headings, light weight) + Instrument Serif italic for highlighted words.
@@ -69,7 +70,7 @@ docs/                    PR screenshots (not deployed)
 - **info@area-galabau.de** (IONOS Mail Basic, since 2026-11-29; IMAP imap.ionos.de:993 SSL, SMTP smtp.ionos.de:587 TLS). The old
   area.galabau@gmail.com is no longer shown on the site.
 - 0176 20785893 → `tel:+4917620785893`, WhatsApp `https://wa.me/4917620785893`
-- Opening hours, "Meisterbetrieb seit 2012", "300+ Projekte", "Festpreis-Garantie", "24 h", "kostenlose Besichtigung" come from the Carrd page – **not yet confirmed** by the owner.
+- **Questionnaire answers (Armin, 2026-12-13):** 60 projects (not 300+) → "60+"; **no Festpreis-Garantie** (removed everywhere; step 03 is now "Angebot"); 24 h reply, free visit, opening hours Mo–Fr 8–18 / Sa 9–13 confirmed; review-authenticity note confirmed; **Meister / "seit 2012" not confirmed → removed** (stat now "0 € Besichtigung"); USt-IdNr. DE365292700; extra towns Lindau, Stockach, Biberach, Memmingen, Sonthofen; customers agreed to photos, **no town names on projects**; Über-uns text = his own words (personal "Ich"); he does **not** want the palisade photo in Über uns (now the work-clip still until he sends another); Instagram @area_galabau linked in footer + JSON-LD; colour grey, A-R-E-A ok; graph paper "ja und nein" (ask). **Unanswered items stay off the site (owner 2026-12-13):** no Rechtsform, Kammer/Meister, Schlichtung lines in the Impressum, no career timeline. Figures row (`.stats`: 0 € / 60+ / 5,0 / 24 h) removed from Über uns on owner's request. Impressum + Datenschutz have no gaps now → `noindex` removed, both in sitemap.xml (still: legal check recommended). The ?pruefen items are outdated.
   Safe wording for each is in the doc "AREA Galabau – text drafts for Armin" (https://claude.ai/artifact/XgzaGcunMtg2BNwFQdDx5b), plus the Über uns drafts and his open questions.
 - The Google rating in the hero strip and the Über uns figure (`[data-g-rating]`) is updated live by js/reviews.js; "5,0" in the HTML is only the fallback.
 
@@ -137,7 +138,7 @@ logo squares – **A**ußenanlagen (Pflaster & Terrassen), **R**asen & Garten, *
 **A**rmin (contact person). Each has keywords that swap the photo (only real job photos from `PROJ`; Armin = work-clip still)
 and a CTA that ticks the matching services in the inquiry form. Data = `AREA` in index.html; `SVC` stays for the form.
 Shown as a **sticky letter column + stacking cards** (`.area-stack`, like schuckert-bau.de's S-T-A-R-K): the letters are the logo's own strokes without their squares (`GLY` in index.html, header-logo coordinates, stroke 28); while a card scrolls in, its letter's square draws itself around it (SVG `rect` with `pathLength=1`, `--p` 0→1), so after the last card the column reads as the full AREA logo. Tapping a letter scrolls to its card. Cards are `position:sticky` and stack (alternating grey/paper). Phone: the column becomes a sticky row of 4 letters above the cards. Reduced motion: squares fully drawn. Sticky tops sit below the header (68/60px). The Armin card's portrait work-clip still uses `img.portrait` (crop from the top, 5:4 on phones) so his face is visible.
-- **Footer logo draws itself once** (`#footDraw`, `.fd-*` in site.css): when it comes into view, a stroke overlay draws the letters, then the four squares, then fades into the real filled logo. Off with reduced motion.
+- **Footer logo draws itself once** (`#footDraw`, `.fd-*` in site.css): when it comes into view, a stroke overlay draws the letters, then the four squares, then fades into the real filled logo; then **GA▪LA▪BAU** (vector lettering taken from the owner's business card PDF `AREA_Galabau_Visitenkarte_V9_Vorderseite.pdf`, `g.fd-gal` in the footer SVG, viewBox now 0 0 2620 1106) appears letter by letter. The header logo keeps the old thin GALABAU. Off with reduced motion.
 - **Ablauf timeline** (2026-12-13): the five step numbers sit on one vertical line (`.st-rail`, a `<span>` added by JS into `#steps` – not a div, the grid rows use `div.step:nth-of-type`). The line fills as you scroll and each step's number turns light when reached (`.step.on`).
 - **Über uns with Armin's portrait** (2026-12-13, idea: schuckert-bau.de "Über mich"): `img/armin.jpg` (owner's photo, 4:5 crop) → `armin.webp` 1200 / `armin-c.webp` 760; name caption on the photo, the existing text + checks, a signed line, stats below. Their career timeline isn't copied: it needs Armin's real Werdegang (years, stations) – ask him.
 - **Graph paper + self-drawing sketches** (2026-12-13, `js/paper.js`, on index/galerie/faq): the page background is squared drawing paper (`body` background, 24px/120px grid, `background-attachment:fixed`), and a fixed SVG layer (`.paper-bg`, behind `.stack`, which is now transparent) holds garden-design sketches (terrace plan, tree, stair section, layer build-up without thicknesses, stepping-stone path, north arrow). Each stroke draws as the page scrolls (`--P` = scroll progress, per stroke `--a` start / `--d` duration). Colours: `--grid`, `--grid-major`, `--sketch`. Positions/timing = `PLACE` (wide / narrow), drawings = `DRAW`. Footer and main are `z-index:1` above it. Reduced motion: drawings shown complete.
@@ -201,11 +202,11 @@ when a page loads. Keep it true:
 
 ## Still to do
 
-- **Impressum / Datenschutz**: pages exist; fill the yellow gaps (address, Rechtsform, USt-IdNr., Kammer/Meister) and remove `noindex`.
+- Impressum / Datenschutz complete as far as Armin answered (2026-12-13), noindex removed; have them checked by a lawyer / generator.
 - Confirm the Carrd-sourced facts listed above.
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
 - ~~Google Search Console~~ done 2026-12-13: Domain property `area-galabau.de` in area.galabau@gmail.com, verified via TXT `google-site-verification=DCT8sm-…` at IONOS (keep that record!), sitemap submitted, homepage indexing requested.
 - Google Business Profile (verified, in area.galabau@gmail.com; 7 reviews, Instagram instagram.com/area_galabau): website https://area-galabau.de (approved 2026-12-13); unverified duplicate entry removed 2026-12-13. Google profiles have no e-mail field. info@area-galabau.de is NOT usable as a normal Google account: it belongs to a half-finished Google Workspace sign-up (redirects to the Workspace checkout) – don't buy Workspace, mail stays at IONOS.
 - Address changed to Franz-Liszt-Weg 1, 88214 Ravensburg (2026-12-13): updated on the site (contact, footers, JSON-LD, Impressum, Datenschutz) and in the Google profile (pending Google review; Google may ask for re-verification).
-- Owner: set `SMTP_PASS` in Vercel (Production) and redeploy, then send a test inquiry.
-- Owner: sign the IONOS AV contract (Datenschutz has a yellow note until then).
+- SMTP_PASS is set in Vercel; test inquiry returned ok 2026-12-13.
+- IONOS AVV is part of the IONOS AGB (contracts since 19.07.2022) – Datenschutz says so, nothing to sign.
