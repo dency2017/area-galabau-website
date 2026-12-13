@@ -71,7 +71,7 @@
   ];
   const QUESTIONS = [
     ['name', 'Dein Name', 'Armin Besirevic'],
-    ['adresse', 'Hausnummer und Postleitzahl (Königin-Katharina-Straße …, … Ravensburg) – fürs Impressum', ''],
+    ['adresse', 'Adresse fürs Impressum: Franz-Liszt-Weg 1, 88214 Ravensburg – stimmt das?', ''],
     ['rechtsform', 'Rechtsform (z. B. Einzelunternehmen)', ''],
     ['ust', 'USt-IdNr. – oder „Kleinunternehmer“ / „keine“', ''],
     ['kammer', 'Handwerkskammer oder IHK? Mit Eintragungsnummer, falls vorhanden', ''],

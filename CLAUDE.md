@@ -65,7 +65,7 @@ docs/                    PR screenshots (not deployed)
 ## Contact details (real – keep exactly)
 
 - AREA Galabau · Armin Besirevic
-- Königin-Katharina-Straße, Ravensburg (house number + postcode **still missing** – ask owner)
+- **Franz-Liszt-Weg 1, 88214 Ravensburg** (owner, 2026-12-13; before: Königin-Katharina-Straße, 88213). Same address in the Google profile.
 - **info@area-galabau.de** (IONOS Mail Basic, since 2026-11-29; IMAP imap.ionos.de:993 SSL, SMTP smtp.ionos.de:587 TLS). The old
   area.galabau@gmail.com is no longer shown on the site.
 - 0176 20785893 → `tel:+4917620785893`, WhatsApp `https://wa.me/4917620785893`
