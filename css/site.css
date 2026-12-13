@@ -642,3 +642,38 @@ footer{padding:80px 0 120px;background:var(--dark);color:#e4e4e6}
 
 /* on the grey surfaces the accent flips to light grey with charcoal text */
 .hdr,.mmenu,.dark,.sv.feat,footer,.ticker,.as-col,.as-card.dark,.mbar,.stat:nth-child(3){--green:var(--mist);--green-d:#fff;--on-green:#26272b;--sun:var(--mist);--moss:var(--mist);--clay:var(--mist)}
+
+/* ---------- Ablauf timeline: numbers on one line that fills while scrolling ---------- */
+.steps.has-vid{border-left:0;padding-left:0}
+.steps.has-vid .step{border-top:0;padding-left:60px}
+.steps.has-vid .step::after{display:none}
+.steps.has-vid .step::before{position:absolute;left:0;top:18px;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:600;opacity:1;background:var(--dark);color:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);
+  transition:background .45s var(--ease),color .45s,box-shadow .45s,transform .45s var(--ease)}
+.steps.has-vid .step.on::before{background:var(--mist);color:#26272b;box-shadow:0 0 0 6px rgba(227,228,231,.12);transform:scale(1.04)}
+.steps.has-vid .step h3{margin-top:24px}
+.st-rail{display:block;position:absolute;width:2px;border-radius:2px;background:rgba(255,255,255,.14);pointer-events:none;z-index:0}
+.st-rail i{position:absolute;inset:0;border-radius:2px;background:var(--mist);transform-origin:top;transform:scaleY(var(--f,0))}
+@media (max-width:900px){
+  .steps.has-vid .step{padding:0 0 26px 56px}
+  .steps.has-vid .step::before{top:0;width:34px;height:34px}
+  .steps.has-vid .step h3{margin:6px 0 6px}
+  .steps.has-vid .ab-vid{margin:0 0 30px 56px}
+}
+@media (max-width:640px){.steps.has-vid .ab-vid{margin:0 0 26px 56px;max-width:none}}
+
+/* ---------- 04 Über uns: portrait of Armin + text (idea: schuckert-bau.de "Über mich") ---------- */
+.about-me{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
+.about-me .stats{grid-column:1 / -1;grid-template-columns:repeat(4,1fr)}
+.me-ph{position:relative;margin:0;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#d9d5cb}
+.me-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.me-ph.in img{transform:none}
+.me-ph figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:14px 18px;border-radius:16px;color:#fff;font-size:13.5px;
+  background:rgba(38,39,43,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.me-ph figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;line-height:1.1;margin-bottom:2px}
+.me-txt .lead{margin-top:22px}
+.me-sign{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:15px}
+.me-sign span{display:block;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:28px;color:var(--ink)}
+@media (max-width:980px){.about-me{grid-template-columns:1fr;gap:34px}.me-ph{max-width:520px}}
+@media (max-width:640px){.about-me{gap:24px}.me-ph{aspect-ratio:1/1;border-radius:20px;max-width:none}.me-ph img{object-position:50% 12%}
+  .about-me .stats{grid-template-columns:repeat(4,1fr)}.me-sign span{font-size:24px}}

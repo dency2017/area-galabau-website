@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#4f5057">
 <meta name="color-scheme" content="only light">
 <meta name="description" content="Meisterbetrieb für Garten- und Landschaftsbau in Ravensburg, Friedrichshafen, Weingarten und am Bodensee. Pflaster, Terrassen, Zäune, Rollrasen. Kostenlose Besichtigung, Festpreis-Garantie.">
-<link rel="stylesheet" href="css/reviews.css?v=1312a">
+<link rel="stylesheet" href="css/reviews.css?v=1312b">
 <!-- Link previews (WhatsApp, Facebook …) + business data for Google. TODO: add the full address (house number + postcode) once Armin confirms it. -->
 <link rel="canonical" href="https://area-galabau.de/">
 <meta property="og:type" content="website">
@@ -162,7 +162,7 @@
 </script>
 <link rel="preload" href="fonts/inter-tight-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=2911b">
-<link rel="stylesheet" href="css/site.css?v=1312a">
+<link rel="stylesheet" href="css/site.css?v=1312b">
 </head>
 <body>
 
@@ -279,17 +279,22 @@
 
     <!-- 04 ABOUT -->
     <section id="ueber">
-      <div class="wrap about">
-        <div class="reveal">
+      <div class="wrap about about-me">
+        <figure class="me-ph reveal">
+          <img src="img/armin-c.webp" srcset="img/armin-c.webp 760w, img/armin.webp 1200w" sizes="(max-width:900px) 92vw, 520px" width="760" height="950" loading="lazy" decoding="async" alt="Armin Besirevic setzt Palisaden aus Betonstein auf einer Baustelle">
+          <figcaption><b>Armin Besirevic</b>Inhaber · Ihr Ansprechpartner</figcaption>
+        </figure>
+        <div class="me-txt reveal">
           <div class="num"><b>04</b> Über uns</div>
           <h2>Handwerk aus der <em>Region.</em></h2>
-          <p class="lead" style="margin-top:22px">Seit 2012 gestalten wir Außenanlagen in Oberschwaben und am Bodensee – schön, architektonisch stimmig und gebaut, um Jahrzehnte zu halten. Ein Team, das die Präzision eines Ingenieurbüros mit der Geduld von Gartenkünstlern verbindet.</p>
+          <p class="lead">Seit 2012 gestalten wir Außenanlagen in Oberschwaben und am Bodensee – schön, architektonisch stimmig und gebaut, um Jahrzehnte zu halten. Ein Team, das die Präzision eines Ingenieurbüros mit der Geduld von Gartenkünstlern verbindet.</p>
           <ul class="checks">
             <li>Kostenlose Besichtigung vor Ort</li>
             <li>Festpreis-Garantie – keine versteckten Kosten</li>
             <li>Antwort innerhalb von 24 Stunden</li>
             <li>Zuverlässig, pünktlich, sauber und transparent</li>
           </ul>
+          <p class="me-sign">Von der ersten Besichtigung bis zur Übergabe auf der Baustelle dabei – <span>Armin Besirevic</span></p>
         </div>
         <div class="stats reveal">
           <div class="stat"><b data-count="2012" data-plain="1">2012</b><span>Meisterbetrieb seit</span></div>
@@ -538,6 +543,17 @@ asBtns.forEach((b,i)=>b.addEventListener('click',()=>{const y=asMarks[i].getBoun
   w.appendChild(ov);w.classList.add('fd-ready');
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();w.classList.add('fd-go');setTimeout(()=>w.classList.add('fd-done'),3200)}},{threshold:.6});
   io.observe(w)})();
+/* Ablauf: a line runs through the step numbers and fills as you scroll; reached steps light up */
+(()=>{const host=$('#steps');if(!host)return;const st=$$('#steps .step');
+  const rail=document.createElement('span');rail.className='st-rail';rail.setAttribute('aria-hidden','true');rail.innerHTML='<i></i>';host.prepend(rail);
+  let x=0,t0=0,t1=0;const cy=e=>{const cs=getComputedStyle(e,'::before');return e.offsetTop+parseFloat(cs.top)+parseFloat(cs.height)/2};
+  function lay(){const cs=getComputedStyle(st[0],'::before');x=st[0].offsetLeft+parseFloat(cs.left)+parseFloat(cs.width)/2;t0=cy(st[0]);t1=cy(st[st.length-1]);
+    rail.style.cssText=`left:${x-1}px;top:${t0}px;height:${t1-t0}px`;upd()}
+  function upd(){const y=innerHeight*.6-host.getBoundingClientRect().top;
+    const f=reduce?1:clamp((y-t0)/(t1-t0));rail.style.setProperty('--f',f.toFixed(4));
+    st.forEach(e=>e.classList.toggle('on',reduce||cy(e)<=y+2))}
+  addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',lay);addEventListener('load',lay);
+  if(window.ResizeObserver)new ResizeObserver(lay).observe(host);lay()})();
 addEventListener('scroll',()=>requestAnimationFrame(asUpdate),{passive:true});addEventListener('resize',asUpdate);asUpdate();
 $('#svcOpts').innerHTML=SVC.map(s=>`<label class="opt"><input type="checkbox" name="svc" value="${s.t}"><span>${s.t}</span></label>`).join('')+`<label class="opt"><input type="checkbox" name="svc" value="Sonstiges"><span>Sonstiges</span></label>`;
 
@@ -597,6 +613,6 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   show(si+1);form.scrollIntoView({behavior:'smooth',block:'nearest'})});
 </script>
 <script>/* owner review mode: ?pruefen (also ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin) → js/review.js */if(/[?&](pr(ue|ü|u)f(en|ung)|armin)(=|&|$)/.test(decodeURIComponent(location.search).toLowerCase())){const s=document.createElement('script');s.src='js/review.js?v=10';document.head.appendChild(s)}</script>
-<script src="js/reviews.js?v=1312a" defer></script>
+<script src="js/reviews.js?v=1312b" defer></script>
 </body>
 </html>

@@ -32,6 +32,7 @@ img/hero-video/          hero video hero-d.mp4 (16:9) / hero-m.mp4 (9:16) + post
 css/reviews.css, js/reviews.js reviews section; api/ = Vercel functions for it
 favicon.svg              the "A" square from the logo (white on #4f5057)
 apple-touch-icon.png     same, 180px
+img/armin(.jpg|.webp|-c.webp) Armin's portrait in #ueber
 img/<name>.jpg           masters of the real photos (not loaded by the site, except og.jpg)
 img/<name>.webp          lightbox size (1600)       ┐ made from the .jpg masters
 img/<name>-c.webp        gallery card size (900)    │ with tools/webp.py
@@ -136,6 +137,8 @@ logo squares – **A**ußenanlagen (Pflaster & Terrassen), **R**asen & Garten, *
 and a CTA that ticks the matching services in the inquiry form. Data = `AREA` in index.html; `SVC` stays for the form.
 Shown as a **sticky letter column + stacking cards** (`.area-stack`, like schuckert-bau.de's S-T-A-R-K): the letters are the logo's own strokes without their squares (`GLY` in index.html, header-logo coordinates, stroke 28); while a card scrolls in, its letter's square draws itself around it (SVG `rect` with `pathLength=1`, `--p` 0→1), so after the last card the column reads as the full AREA logo. Tapping a letter scrolls to its card. Cards are `position:sticky` and stack (alternating grey/paper). Phone: the column becomes a sticky row of 4 letters above the cards. Reduced motion: squares fully drawn. Sticky tops sit below the header (68/60px). The Armin card's portrait work-clip still uses `img.portrait` (crop from the top, 5:4 on phones) so his face is visible.
 - **Footer logo draws itself once** (`#footDraw`, `.fd-*` in site.css): when it comes into view, a stroke overlay draws the letters, then the four squares, then fades into the real filled logo. Off with reduced motion.
+- **Ablauf timeline** (2026-12-13): the five step numbers sit on one vertical line (`.st-rail`, a `<span>` added by JS into `#steps` – not a div, the grid rows use `div.step:nth-of-type`). The line fills as you scroll and each step's number turns light when reached (`.step.on`).
+- **Über uns with Armin's portrait** (2026-12-13, idea: schuckert-bau.de "Über mich"): `img/armin.jpg` (owner's photo, 4:5 crop) → `armin.webp` 1200 / `armin-c.webp` 760; name caption on the photo, the existing text + checks, a signed line, stats below. Their career timeline isn't copied: it needs Armin's real Werdegang (years, stations) – ask him.
 `.ticker`: scrolling service strip right under the hero (static with reduced motion).
 
 ## Bewertungen (reviews) – `#bewertungen`, `js/reviews.js`, `css/reviews.css`, `api/`
