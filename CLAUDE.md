@@ -65,7 +65,7 @@ docs/                    PR screenshots (not deployed)
 ## Contact details (real – keep exactly)
 
 - AREA Galabau · Armin Besirevic
-- Königin-Katharina-Straße, Ravensburg (house number + postcode **still missing** – ask owner)
+- **Franz-Liszt-Weg 1, 88214 Ravensburg** (owner, 2026-12-13; before: Königin-Katharina-Straße, 88213). Same address in the Google profile.
 - **info@area-galabau.de** (IONOS Mail Basic, since 2026-11-29; IMAP imap.ionos.de:993 SSL, SMTP smtp.ionos.de:587 TLS). The old
   area.galabau@gmail.com is no longer shown on the site.
 - 0176 20785893 → `tel:+4917620785893`, WhatsApp `https://wa.me/4917620785893`
@@ -206,6 +206,6 @@ when a page loads. Keep it true:
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
 - ~~Google Search Console~~ done 2026-12-13: Domain property `area-galabau.de` in area.galabau@gmail.com, verified via TXT `google-site-verification=DCT8sm-…` at IONOS (keep that record!), sitemap submitted, homepage indexing requested.
 - Google Business Profile (verified, in area.galabau@gmail.com; 7 reviews, Instagram instagram.com/area_galabau): website set to https://area-galabau.de 2026-12-13. Still: remove the unverified duplicate entry (02494852121319485958), add the info@ Google account as owner, new address (see below).
-- **Address changed (owner, 2026-12-13): Franz-Liszt-Weg, 88214 Ravensburg** – house number still missing; then update Impressum, Datenschutz, contact section, JSON-LD and the Google profile (Google may re-verify).
+- Address changed to Franz-Liszt-Weg 1, 88214 Ravensburg (2026-12-13): updated on the site (contact, footers, JSON-LD, Impressum, Datenschutz) and in the Google profile (pending Google review; Google may ask for re-verification).
 - Owner: set `SMTP_PASS` in Vercel (Production) and redeploy, then send a test inquiry.
 - Owner: sign the IONOS AV contract (Datenschutz has a yellow note until then).
