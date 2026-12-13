@@ -204,7 +204,8 @@ when a page loads. Keep it true:
 - **Impressum / Datenschutz**: pages exist; fill the yellow gaps (address, Rechtsform, USt-IdNr., Kammer/Meister) and remove `noindex`.
 - Confirm the Carrd-sourced facts listed above.
 - Cross-section: Armin to confirm the layer descriptions (and real thicknesses, if they should be shown).
-- Google Search Console for area-galabau.de (Domain property, TXT record at IONOS) with the business Google account; submit sitemap.xml.
-- Google Business Profile: website → https://area-galabau.de; add the info@ Google account as second owner (Armin must invite).
+- ~~Google Search Console~~ done 2026-12-13: Domain property `area-galabau.de` in area.galabau@gmail.com, verified via TXT `google-site-verification=DCT8sm-…` at IONOS (keep that record!), sitemap submitted, homepage indexing requested.
+- Google Business Profile (verified, in area.galabau@gmail.com; 7 reviews, Instagram instagram.com/area_galabau): website set to https://area-galabau.de 2026-12-13. Still: remove the unverified duplicate entry (02494852121319485958), add the info@ Google account as owner, new address (see below).
+- **Address changed (owner, 2026-12-13): Franz-Liszt-Weg, 88214 Ravensburg** – house number still missing; then update Impressum, Datenschutz, contact section, JSON-LD and the Google profile (Google may re-verify).
 - Owner: set `SMTP_PASS` in Vercel (Production) and redeploy, then send a test inquiry.
 - Owner: sign the IONOS AV contract (Datenschutz has a yellow note until then).
