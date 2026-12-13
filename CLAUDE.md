@@ -56,6 +56,7 @@ docs/                    PR screenshots (not deployed)
 - **Highlighted words** (`<em>` in h1/h2/footer headline) get a **solid accent box** (charcoal, or mist on grey) – never an underline.
   The owner explicitly asked: no underlines anywhere.
 - Light text on the dark sections: ≥ .82 opacity; footer text `#cbccd0`.
+- **Square corners everywhere** (owner 2026-12-13, branch `eckig`): one rule at the end of site.css / legal.css, `*,*::before,*::after{border-radius:0!important}` – buttons, photos, cards, chips, step numbers, dots. Don't add rounded corners.
 - **Logo:** inline SVG (traced from the owner's PDF), white on the grey navbar and footer. Don't redraw it.
 - **Favicon:** only the A square of the logo.
 - **Fonts:** Inter Tight (UI/headings, light weight) + Instrument Serif italic for highlighted words.

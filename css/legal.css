@@ -27,3 +27,6 @@ footer{background:var(--dark);color:rgba(255,255,255,.8);font-size:14px}
 footer .in{width:min(860px,100% - 40px);margin:auto;padding:24px 0;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:#fff}
 @media (max-width:600px){main{padding:36px 0 60px}h2{font-size:19px}}
+
+/* square corners everywhere (owner 2026-12-13) */
+*,*::before,*::after{border-radius:0!important}
