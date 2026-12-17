@@ -700,5 +700,37 @@ footer{position:relative;z-index:1}
 .foot-social a{color:#cbccd0;text-decoration:none;border-bottom:0}
 .foot-social a:hover{color:#fff}
 
+.hero h1 .eyebrow{display:flex;font-size:13px;font-weight:500;letter-spacing:.14em;line-height:1.3;margin:0 0 18px;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.hero h1:has(.eyebrow){margin-top:0}
+.am-more{display:inline-block;margin:14px 0 0 4px;font-size:14px;color:inherit;opacity:.8;text-decoration:none}
+.am-more:hover{opacity:1}
+/* footer: service links (internal links for search) */
+.foot-svc{display:flex;flex-wrap:wrap;gap:6px 18px;margin:26px 0 0;font-size:14px}
+.foot-svc a{color:#cbccd0;text-decoration:none}
+.foot-svc a:hover{color:#fff}
+/* service pages (pflasterarbeiten-ravensburg.html …, built by tools/service_pages.py) */
+.crumbs{font-size:13px;color:var(--ink-2);margin-bottom:22px}
+.crumbs a{color:inherit;text-decoration:none}
+.sv-lead{max-width:62ch;margin-top:22px}
+.sv-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sv-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.sv-ph{margin:0;position:relative;overflow:hidden;aspect-ratio:4/3;background:#d9d5cb}
+.sv-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sv-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:60px}
+.sv-h2{font-weight:300;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.03em}
+.sv-h2 em{background:var(--green);color:var(--on-green);padding:0 .14em .04em .1em;font-family:var(--serif);font-style:italic}
+.sv-list{margin-top:24px}
+.sv-more{margin-top:22px}.sv-more a{color:var(--ink);text-decoration:none;font-weight:500}
+.sv-steps{list-style:none;margin-top:24px;display:grid;gap:16px}
+.sv-steps li{display:flex;gap:16px;align-items:flex-start}
+.sv-steps b{flex:none;width:36px;height:36px;display:grid;place-items:center;background:var(--green);color:var(--on-green);font-size:12px}
+.sv-steps h3{font-size:17px;font-weight:600}.sv-steps p{color:var(--ink-2);font-size:15px;margin-top:2px}
+.sv-area{margin-top:60px}.sv-area p{color:var(--ink-2);margin-top:12px}
+.sv-others{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:44px;font-size:14px;color:var(--ink-2)}
+.sv-others .chip{padding:8px 14px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+@media (max-width:820px){.sv-photos{grid-template-columns:1fr 1fr}.sv-photos .sv-ph:nth-child(3){display:none}.sv-grid{grid-template-columns:1fr;gap:40px}}
+@media (max-width:520px){.sv-photos{grid-template-columns:1fr}.sv-photos .sv-ph:nth-child(n+2){display:none}.hero h1 .eyebrow{font-size:11.5px;letter-spacing:.12em}}
+
 /* ---------- square corners everywhere (owner 2026-12-13): buttons, photos, cards, chips, dots – like the logo squares ---------- */
 *,*::before,*::after{border-radius:0!important}

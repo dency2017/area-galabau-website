@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#4f5057">
 <meta name="color-scheme" content="only light">
 <meta name="description" content="Garten- und Landschaftsbau in Ravensburg, Friedrichshafen, Weingarten und am Bodensee. Pflaster, Terrassen, Zäune, Rollrasen. Kostenlose Besichtigung, Antwort innerhalb von 24 Stunden.">
-<link rel="stylesheet" href="css/reviews.css?v=1312f">
+<link rel="stylesheet" href="css/reviews.css?v=1712a">
 <!-- Link previews (WhatsApp, Facebook …) + business data for Google. TODO: add the full address (house number + postcode) once Armin confirms it. -->
 <link rel="canonical" href="https://area-galabau.de/">
 <meta property="og:type" content="website">
@@ -169,7 +169,7 @@
 </script>
 <link rel="preload" href="fonts/inter-tight-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=2911b">
-<link rel="stylesheet" href="css/site.css?v=1312f">
+<link rel="stylesheet" href="css/site.css?v=1712a">
 </head>
 <body>
 
@@ -203,8 +203,7 @@
       <script>/* pick the portrait or landscape cut before anything loads */(function(){var v=document.getElementById('heroVid'),m=matchMedia('(max-aspect-ratio: 1/1)').matches?'m':'d';v.poster='img/hero-video/hero-'+m+'.webp';v.src='img/hero-video/hero-'+m+'.mp4';if(!matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=true;var p=v.play();p&&p.catch(function(){})}})()</script>
       <div class="hero-copy">
         <div class="wrap">
-          <div class="eyebrow">Ravensburg · Friedrichshafen · Weingarten</div>
-          <h1><span class="l l1">Natur in <em>Bestform</em></span> <span class="l l2">gemeißelt.</span></h1>
+          <h1><span class="eyebrow">Garten- &amp; Landschaftsbau in Ravensburg</span> <span class="l l1">Natur in <em>Bestform</em></span> <span class="l l2">gemeißelt.</span></h1>
           <p class="hero-sub">Ihr Partner für Garten- und Landschaftsbau am Bodensee. Wir erschaffen präzise geplante Außenräume, die Generationen überdauern.</p>
         </div>
       </div>
@@ -414,6 +413,7 @@
           </div>
         </div>
         <p class="foot-social"><a href="https://www.instagram.com/area_galabau/" target="_blank" rel="noopener">Instagram · @area_galabau</a></p>
+        <nav class="foot-svc" aria-label="Leistungen"><a href="pflasterarbeiten-ravensburg.html">Pflasterarbeiten Ravensburg</a><a href="terrassenbau-ravensburg.html">Terrassenbau Ravensburg</a><a href="rollrasen-gartengestaltung-ravensburg.html">Rollrasen & Gartengestaltung</a><a href="erdarbeiten-zaunbau-ravensburg.html">Erdarbeiten & Zaunbau</a></nav>
         <div class="foot">
           <span>© <span id="yr"></span> AREA Galabau · Garten- & Landschaftsbau · Ravensburg</span>
           <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
@@ -489,11 +489,11 @@ const SVC=[
 ];
 /* AREA letter menu: A-R-E-A, each letter a field of work; keywords swap the photo (real job photos only) */
 const AREA=[
-  {l:'A',n:'Außenanlagen',t:'Pflaster & Terrassen',d:'Einfahrten, Höfe, Wege und Terrassen – in Naturstein oder Beton, auf tragfähigem Unterbau.',svc:['Pflasterarbeiten','Terrassenbau'],
+  {l:'A',n:'Außenanlagen',t:'Pflaster & Terrassen',page:'pflasterarbeiten-ravensburg.html',d:'Einfahrten, Höfe, Wege und Terrassen – in Naturstein oder Beton, auf tragfähigem Unterbau.',svc:['Pflasterarbeiten','Terrassenbau'],
    k:[['Terrassen','p1','Großformat-Terrasse mit Stufen'],['Einfahrten & Höfe','p10','Hofpflaster am Bauernhaus'],['Naturstein','p2','Naturstein-Blockstufen'],['Wege','p5','Trittplatten im Kiesweg'],['Beton','p8','Betonpflaster mit Sichtbetonstelen']]},
-  {l:'R',n:'Rasen & Garten',t:'Rasen & Gartengestaltung',d:'Rollrasen, Beete, Kies und saubere Kanten – auf Wunsch besonders pflegeleicht.',svc:['Rollrasen','Gartengestaltung'],
+  {l:'R',n:'Rasen & Garten',t:'Rasen & Gartengestaltung',page:'rollrasen-gartengestaltung-ravensburg.html',d:'Rollrasen, Beete, Kies und saubere Kanten – auf Wunsch besonders pflegeleicht.',svc:['Rollrasen','Gartengestaltung'],
    k:[['Rollrasen','p6','Rollrasen & Terrassenzugang'],['Rasenkanten','p4','Rasenkante mit Kiesbeet'],['Hochbeete','hero','Sichtschutzzaun, Hochbeete & Terrasse'],['Kies & Rasen','p3','Rasen, Terrasse & Kiesstreifen']]},
-  {l:'E',n:'Erde & Einfriedung',t:'Erdarbeiten & Zaunbau',d:'Aushub, Planierung und Unterbau als solide Grundlage – dazu Sichtschutz und klare Grundstücksgrenzen.',svc:['Erdarbeiten','Zaunbau'],
+  {l:'E',n:'Erde & Einfriedung',t:'Erdarbeiten & Zaunbau',page:'erdarbeiten-zaunbau-ravensburg.html',d:'Aushub, Planierung und Unterbau als solide Grundlage – dazu Sichtschutz und klare Grundstücksgrenzen.',svc:['Erdarbeiten','Zaunbau'],
    k:[['Unterbau','p9','Unterbau & Natursteinmauer'],['Mauern','p9','Unterbau & Natursteinmauer'],['Sichtschutz','hero','Sichtschutzzaun, Hochbeete & Terrasse']]},
   {l:'A',n:'Armin',t:'Ihr Ansprechpartner',d:'Armin Besirevic – ein Ansprechpartner von der Besichtigung bis zur Übergabe. Kein Weiterreichen, kurze Wege.',svc:[],
    k:[['Bei der Arbeit','ablauf/umsetzung','Unterbau verdichten mit der Rüttelplatte'],['Anrufen','tel',''],['WhatsApp','wa','']]},
@@ -513,7 +513,7 @@ $('#asCards').innerHTML=AREA.map((a,i)=>`<i class="as-mark" aria-hidden="true"><
   <figure class="am-ph"><img src="${imgUrl(a.k[0][1])}"${a.k[0][1].startsWith('ablauf/')?' class="portrait"':''} alt="${a.k[0][2]}" loading="lazy" decoding="async"><figcaption>${a.k[0][2]}</figcaption></figure>
   <div class="am-txt"><div class="as-head">${glyph(i,'big')}<div><div class="am-n">${a.n}</div><h3>${a.t}</h3></div></div><p>${a.d}</p>
     <div class="am-keys">${a.k.map((k,j)=>k[1]==='tel'?`<a class="am-k" href="tel:+4917620785893">📞 0176 20785893</a>`:k[1]==='wa'?`<a class="am-k" href="https://wa.me/4917620785893" target="_blank" rel="noopener">WhatsApp</a>`:`<button class="am-k" aria-pressed="${j?'false':'true'}" data-j="${j}">${k[0]}</button>`).join('')}</div>
-    <a class="btn am-cta" href="#kontakt" data-svc="${a.svc.join('|')}">${i===3?'Armin kontaktieren':a.t+' anfragen'} <span class="arr">→</span></a></div></article>`).join('')+'<i class="as-end" aria-hidden="true"></i>';
+    <a class="btn am-cta" href="#kontakt" data-svc="${a.svc.join('|')}">${i===3?'Armin kontaktieren':a.t+' anfragen'} <span class="arr">→</span></a>${a.page?`<a class="am-more" href="${a.page}">Mehr über ${a.t} <span class="arr">→</span></a>`:''}</div></article>`).join('')+'<i class="as-end" aria-hidden="true"></i>';
 // keywords swap the photo of their own card
 $$('.as-card').forEach((c,i)=>{const img=c.querySelector('img'),cap=c.querySelector('figcaption');
   c.querySelectorAll('.am-k[data-j]').forEach(b=>{const go=()=>{const k=AREA[i].k[+b.dataset.j];const url=imgUrl(k[1]);
@@ -614,7 +614,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;
   show(si+1);form.scrollIntoView({behavior:'smooth',block:'nearest'})});
 </script>
 <script>/* owner review mode: ?pruefen (also ?prüfen, ?prufen, ?pruefung, ?prufung, ?armin) → js/review.js */if(/[?&](pr(ue|ü|u)f(en|ung)|armin)(=|&|$)/.test(decodeURIComponent(location.search).toLowerCase())){const s=document.createElement('script');s.src='js/review.js?v=12';document.head.appendChild(s)}</script>
-<script src="js/reviews.js?v=1312f" defer></script>
-<script src="js/paper.js?v=1312f" defer></script>
+<script src="js/reviews.js?v=1712a" defer></script>
+<script src="js/paper.js?v=1712a" defer></script>
 </body>
 </html>
